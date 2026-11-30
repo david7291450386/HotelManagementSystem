@@ -51,8 +51,6 @@
 
 ![Диаграмма классов модели бронирования гостиницы](docs/images/hotel_booking.svg)
 
-[Посмотреть UML-диаграмму классов](https://viewer.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fdavid7291450386%2FHotelManagementSystem%2Frefs%2Fheads%2Fcoursework%2Fassignments-1-3%2Fdocs%2Fdiagrams%2Fhotel_booking.drawio) · [Исходник диаграммы](docs/diagrams/hotel_booking.drawio)
-
 Модуль hotel.booking хранит номера и брони в памяти до завершения программы.
 Администратор может подобрать свободный номер на нужные даты по числу гостей,
 подтвердить бронь с расчётом стоимости и отменить её по номеру бронирования.
