@@ -1,8 +1,9 @@
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from threading import Barrier
 
-from hotel.booking import BookingDesk, Room, periods_overlap
+from hotel.booking import Booking, BookingDesk, Room, periods_overlap
 
 ARRIVAL = date(2026, 12, 10)
 MIDDLE = date(2026, 12, 11)
@@ -78,10 +79,38 @@ class BookingDeskTests(unittest.TestCase):
         self.assertIsNone(self.desk.cancel(999))
         self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 2), [])
 
-    def test_two_confirmations_for_one_room_allow_only_one_booking(self) -> None:
+    def confirm_together(
+        self, first_room: str, second_room: str
+    ) -> tuple[Booking | None, Booking | None]:
+        start = Barrier(2, timeout=5)
+
+        def confirm(room: str, guest: str) -> Booking | None:
+            start.wait()
+            return self.desk.confirm(room, guest, 1, ARRIVAL, DEPARTURE)
+
         with ThreadPoolExecutor(max_workers=2) as workers:
-            results = [
-                workers.submit(self.desk.confirm, "204", name, 2, ARRIVAL, DEPARTURE)
-                for name in ("Анна", "Ольга")
-            ]
-        self.assertEqual(sum(result.result() is not None for result in results), 1)
+            first = workers.submit(confirm, first_room, "Анна")
+            second = workers.submit(confirm, second_room, "Ольга")
+            return first.result(), second.result()
+
+    def test_two_confirmations_for_one_room_allow_only_one_booking(self) -> None:
+        results = self.confirm_together("204", "204")
+        confirmed = [booking for booking in results if booking is not None]
+
+        self.assertEqual(len(confirmed), 1)
+        self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 1), [self.single])
+        self.desk.cancel(confirmed[0].id)
+        self.assertIn(self.double, self.desk.find_rooms(ARRIVAL, DEPARTURE, 1))
+
+    def test_parallel_bookings_for_different_rooms_have_distinct_ids(self) -> None:
+        first, second = self.confirm_together("204", "205")
+
+        assert first is not None and second is not None
+        self.assertNotEqual(first.id, second.id)
+        self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 1), [])
+        self.desk.cancel(first.id)
+        self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 1), [self.double])
+        self.desk.cancel(second.id)
+        self.assertCountEqual(
+            self.desk.find_rooms(ARRIVAL, DEPARTURE, 1), [self.double, self.single]
+        )

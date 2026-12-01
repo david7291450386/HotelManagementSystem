@@ -37,6 +37,7 @@ class BookingDesk:
     def __init__(self, rooms: Iterable[Room]) -> None:
         self._rooms = {room.number: room for room in rooms}
         self._bookings: dict[int, Booking] = {}
+        self._next_id = 1
         self._lock = Lock()
 
     def _available(
@@ -73,11 +74,12 @@ class BookingDesk:
                 return None
             if not self._available(room, arrival, departure, guests):
                 return None
-            booking_id = len(self._bookings) + 1
+            booking_id = self._next_id
             booking = Booking(
                 booking_id, room, guest.strip(), guests, arrival, departure
             )
             self._bookings[booking_id] = booking
+            self._next_id += 1
             return booking
 
     def cancel(self, booking_id: int) -> Booking | None:
