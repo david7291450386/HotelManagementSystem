@@ -5,6 +5,21 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: hotel
+          POSTGRES_PASSWORD: local_ci
+          POSTGRES_DB: hotel_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hotel -d hotel_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://hotel:local_ci@localhost:5432/hotel_test
+      TEST_DATABASE_URL: postgresql+psycopg://hotel:local_ci@localhost:5432/hotel_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,6 +32,8 @@ jobs:
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m mypy hotel
+      - run: python -m alembic upgrade head
+      - run: python -m alembic check
       - run: python -m unittest discover -s tests
       - run: npm install
       - run: npm run spell
