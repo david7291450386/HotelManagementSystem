@@ -20,6 +20,9 @@
     "unittest",
     "btrim",
     "daterange",
-    "psycopg"
+    "psycopg",
+    "asynccontextmanager",
+    "sessionmaker",
+    "uvicorn"
   ]
 }

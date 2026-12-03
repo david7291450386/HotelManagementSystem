@@ -54,7 +54,7 @@ with Session(engine) as session, session.begin():
     session.flush()
     booking = confirm_booking(session, "204", guest.id, 2, date(2026, 12, 10), date(2026, 12, 12))
     assert booking is not None
-    print(booking.id, booking.total_price)
+    print("Бронь:", booking.id, "Сумма:", booking.total_price, "Гость:", guest.id)
 ```
 
 После выхода из Python запустите его снова в том же окружении и укажите полученный номер брони:
@@ -72,6 +72,31 @@ with Session(create_engine(os.environ["DATABASE_URL"])) as session:
 ```
 
 Сумма за две ночи в примере — 6000 рублей. Тариф хранится в самой брони и сохраняется при изменении цены номера.
+
+## Бронирование через Swagger UI
+
+После миграции запустите сервер из корня проекта в окружении с `DATABASE_URL`:
+
+```powershell
+python -m uvicorn hotel.api:create_app --factory
+```
+
+Откройте [Swagger UI](http://127.0.0.1:8000/docs). Для демонстрации подойдут
+комната 204 и ID гостя из примера выше. Выберите заезд 12 декабря 2026 года
+и выезд 14 декабря: эти ночи свободны после первой брони.
+
+| Запрос | Результат |
+|---|---|
+| `GET /rooms/available` | Список номеров по датам и числу гостей |
+| `POST /bookings` | Созданная бронь с номером, тарифом и полной стоимостью |
+| `GET /bookings/{booking_id}` | Сведения о брони и статус отмены |
+| `POST /bookings/{booking_id}/cancel` | Отмена брони и освобождение дат |
+
+В Swagger UI нажмите **Try it out**, введите параметры и нажмите **Execute**.
+Для подтверждения укажите `room_number`, `guest_id`, `guests`, `arrival`
+и `departure`. Скопируйте `id` из ответа для просмотра и отмены.
+Подтверждение возвращает 201, конфликт дат с другой бронью — 409,
+неверные даты или число гостей — 422, неизвестная комната, гость или бронь — 404.
 
 ## Запланированные функции
 
