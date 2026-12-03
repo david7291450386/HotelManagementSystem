@@ -17,6 +17,9 @@
     "venv",
     "docx",
     "pyproject",
-    "unittest"
+    "unittest",
+    "btrim",
+    "daterange",
+    "psycopg"
   ]
 }
