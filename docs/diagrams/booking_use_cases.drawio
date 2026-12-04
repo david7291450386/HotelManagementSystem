@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="booking_use_cases" name="Варианты использования системы бронирования">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="610" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=28;fontStyle=1;html=0;align=center;verticalAlign=middle;" value="Варианты использования системы бронирования" vertex="1">
+          <mxGeometry height="46" width="860" x="20" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="fillColor=none;strokeColor=#000000;strokeWidth=1.5;rounded=0;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="474" width="555" x="295" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="system-name" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;fontStyle=1;html=0;align=center;verticalAlign=middle;" value="ИС «Гостиница»" vertex="1">
+          <mxGeometry height="36" width="525" x="310" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="desk" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;shape=umlActor;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="109" width="54" x="107" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="role" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="Администратор&#xa;стойки размещения" vertex="1">
+          <mxGeometry height="64" width="234" x="17" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="case0" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;ellipse;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="Найти свободные номера" vertex="1">
+          <mxGeometry height="68" width="350" x="393" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="desk" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=none;endFill=0;dashed=0;exitX=1;exitY=0.42;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="case0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case1" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;ellipse;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="Подтвердить бронь" vertex="1">
+          <mxGeometry height="68" width="350" x="393" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="desk" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=none;endFill=0;dashed=0;exitX=1;exitY=0.42;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="case1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case2" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;ellipse;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="Найти бронь по номеру" vertex="1">
+          <mxGeometry height="68" width="350" x="393" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="desk" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=none;endFill=0;dashed=0;exitX=1;exitY=0.42;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="case2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case3" parent="1" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;ellipse;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;" value="Отменить бронь" vertex="1">
+          <mxGeometry height="68" width="350" x="393" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="desk" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=none;endFill=0;dashed=0;exitX=1;exitY=0.42;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="case3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

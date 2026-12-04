@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="booking_states" name="Состояния брони">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="910" pageHeight="345" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Состояния брони" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=28;fontStyle=1;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="20" y="16" width="870" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;ellipse;fillColor=#000000;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="56" y="164" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="confirmed" parent="1" vertex="1" value="Подтверждена" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;rounded=1;arcSize=35;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="183" y="137" width="231" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="cancelled" parent="1" vertex="1" value="Отменена" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;rounded=1;arcSize=35;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="610" y="137" width="224" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" parent="1" edge="1" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="start" target="confirmed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" parent="1" edge="1" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="confirmed" target="cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel" parent="1" vertex="1" value="Отменить бронь" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=18;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="414" y="130" width="196" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" parent="1" edge="1" style="rounded=0;html=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;dashed=0;exitX=0.8;exitY=1;exitPerimeter=0;entryX=0.2;entryY=1;entryPerimeter=0;" source="cancelled" target="cancelled">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="789.2" y="270" />
+              <mxPoint x="654.8" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repeat" parent="1" vertex="1" value="Повторная отмена" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=18;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="591" y="275" width="261" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
