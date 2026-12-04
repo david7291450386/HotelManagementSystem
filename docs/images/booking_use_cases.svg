@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 -10 900 620" role="img" aria-labelledby="title">
+  <title id="title">Варианты использования системы бронирования</title>
+  <rect width="900" height="620.0" fill="white" y="-10.0" />
+  <defs>
+    <marker id="filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9 Z" fill="black" stroke="black" />
+    </marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="black" />
+    </marker>
+  </defs>
+  <text x="450.0" y="32.52" font-family="Times New Roman, serif" font-size="28" font-weight="bold" text-anchor="middle">Варианты использования системы бронирования</text>
+  <rect x="295.0" y="88.0" width="555.0" height="474.0" rx="0" stroke="black" stroke-width="1.5" fill="none" />
+  <text x="572.5" y="127.48" font-family="Times New Roman, serif" font-size="22" font-weight="bold" text-anchor="middle">ИС «Гостиница»</text>
+  <circle cx="134.0" cy="266.26" r="14.17" stroke="black" stroke-width="1.5" fill="white" />
+  <path d="M134.0 280.43 V324.03 M107.0 296.78 H161.0 M107.0 360.0 L134.0 324.03 L161.0 360.0" stroke="black" fill="none" stroke-width="1.5" />
+  <text x="134.0" y="387.2" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">Администратор</text>
+  <text x="134.0" y="410.40000000000003" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">стойки размещения</text>
+  <ellipse cx="568.0" cy="191.0" rx="175.0" ry="34.0" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="568.0" y="197.8" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">Найти свободные номера</text>
+  <ellipse cx="568.0" cy="290.0" rx="175.0" ry="34.0" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="568.0" y="296.8" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">Подтвердить бронь</text>
+  <ellipse cx="568.0" cy="389.0" rx="175.0" ry="34.0" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="568.0" y="395.8" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">Найти бронь по номеру</text>
+  <ellipse cx="568.0" cy="488.0" rx="175.0" ry="34.0" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="568.0" y="494.8" font-family="Times New Roman, serif" font-size="20" font-weight="normal" text-anchor="middle">Отменить бронь</text>
+  <polyline points="161.0,296.78 393.0,191.0" stroke="black" stroke-width="1.5" fill="none" />
+  <polyline points="161.0,296.78 393.0,290.0" stroke="black" stroke-width="1.5" fill="none" />
+  <polyline points="161.0,296.78 393.0,389.0" stroke="black" stroke-width="1.5" fill="none" />
+  <polyline points="161.0,296.78 393.0,488.0" stroke="black" stroke-width="1.5" fill="none" />
+</svg>
