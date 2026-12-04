@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="740" viewBox="0 0 1120 740" role="img" aria-labelledby="title">
+  <title id="title">Гостиница — UML-диаграмма классов бронирования</title>
+  <rect width="1120" height="740" fill="#FFFFFF" />
+  <text id="heading" fill="#000000" font-family="Times New Roman, serif" font-size="32" font-weight="bold" xml:space="preserve">
+    <tspan x="40.0" y="86.180">Гостиница</tspan>
+    <tspan x="40.0" y="124.580">– модель бронирования</tspan>
+  </text>
+  <text id="sub" fill="#000000" font-family="Times New Roman, serif" font-size="17" font-weight="normal" xml:space="preserve">
+    <tspan x="40.0" y="161.280">Диаграмма классов  /  Подбор номера, подтверждение и отмена брони</tspan>
+  </text>
+  <rect id="room" x="40.0" y="201.0" width="245.0" height="144.0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  <rect id="roomdivider" x="40.0" y="246.0" width="245.0" height="1.0" fill="#000000" stroke="none" stroke-width="1" />
+  <text id="roomtitle" fill="#000000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" xml:space="preserve">
+    <tspan x="54.0" y="230.800">Room</tspan>
+  </text>
+  <text id="roomr0" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="271.600">+ number: str</tspan>
+  </text>
+  <text id="roomr1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="296.600">+ capacity: int</tspan>
+  </text>
+  <text id="roomr2" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="321.600">+ nightly_rate: int</tspan>
+  </text>
+  <rect id="booking" x="420.0" y="201.0" width="267.0" height="245.0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  <rect id="bookingdivider" x="420.0" y="246.0" width="267.0" height="1.0" fill="#000000" stroke="none" stroke-width="1" />
+  <text id="bookingtitle" fill="#000000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" xml:space="preserve">
+    <tspan x="434.0" y="230.800">Booking</tspan>
+  </text>
+  <text id="bookingr0" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="271.600">+ id: int</tspan>
+  </text>
+  <text id="bookingr1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="296.600">+ guests: int</tspan>
+  </text>
+  <text id="bookingr2" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="321.600">+ arrival: date</tspan>
+  </text>
+  <text id="bookingr3" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="346.600">+ departure: date</tspan>
+  </text>
+  <text id="bookingr4" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="371.600">+ cancelled: bool</tspan>
+  </text>
+  <text id="bookingr5" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="434.0" y="396.600">+ /total_price: int</tspan>
+  </text>
+  <rect id="guest" x="843.0" y="201.0" width="237.0" height="119.0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  <rect id="guestdivider" x="843.0" y="246.0" width="237.0" height="1.0" fill="#000000" stroke="none" stroke-width="1" />
+  <text id="guesttitle" fill="#000000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" xml:space="preserve">
+    <tspan x="857.0" y="230.800">Guest</tspan>
+  </text>
+  <text id="guestr0" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="857.0" y="271.600">+ id: int</tspan>
+  </text>
+  <text id="guestr1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="857.0" y="296.600">+ name: str</tspan>
+  </text>
+  <text id="guestmark" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="844.0" y="184.600">Планируемый класс</tspan>
+  </text>
+  <rect id="desk" x="40.0" y="528.0" width="647.0" height="157.0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  <rect id="deskdivider" x="40.0" y="573.0" width="647.0" height="1.0" fill="#000000" stroke="none" stroke-width="1" />
+  <text id="desktitle" fill="#000000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" xml:space="preserve">
+    <tspan x="54.0" y="557.800">BookingDesk</tspan>
+  </text>
+  <text id="deskr0" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="598.600">+ find_rooms(arrival, departure, guests): list[Room]</tspan>
+  </text>
+  <text id="deskr1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="623.600">+ confirm(number, guest, guests, arrival, departure): Booking | None</tspan>
+  </text>
+  <text id="deskr2" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="54.0" y="648.600">+ cancel(booking_id): Booking | None</tspan>
+  </text>
+  <line id="assigned" x1="285.000" y1="258.000" x2="420.000" y2="258.000" stroke="#000000" stroke-width="1.5" />
+  <line id="madeby" x1="687.000" y1="258.000" x2="843.000" y2="258.000" stroke="#000000" stroke-width="1.5" />
+  <line id="rooms" x1="161.998" y1="528.000" x2="162.000" y2="345.000" stroke="#000000" stroke-width="1.5" />
+  <line id="bookings" x1="553.000" y1="528.000" x2="553.001" y2="446.000" stroke="#000000" stroke-width="1.5" />
+  <text id="room_one" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="294.0" y="243.100">1</tspan>
+  </text>
+  <text id="booking_many" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="378.0" y="243.100">0..*</tspan>
+  </text>
+  <text id="guestbook_many" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="696.0" y="243.100">0..*</tspan>
+  </text>
+  <text id="guest_one" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="824.0" y="243.100">1</tspan>
+  </text>
+  <text id="inventory" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="176.0" y="371.100">0..*</tspan>
+  </text>
+  <text id="desk1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="176.0" y="512.100">1</tspan>
+  </text>
+  <text id="history" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="566.0" y="468.100">0..*</tspan>
+  </text>
+  <text id="desk2" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="bold" xml:space="preserve">
+    <tspan x="566.0" y="512.100">1</tspan>
+  </text>
+  <text id="roomrel" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="177.0" y="421.100">подбирает номера</tspan>
+  </text>
+  <text id="bookrel" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="440.0" y="491.100">ведёт брони</tspan>
+  </text>
+  <rect id="note" x="727.0" y="521.0" width="353.0" height="167.0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  <text id="nt" fill="#000000" font-family="Times New Roman, serif" font-size="17" font-weight="bold" xml:space="preserve">
+    <tspan x="742.0" y="549.280">Правило бронирования</tspan>
+  </text>
+  <text id="n0" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="742.0" y="586.100">У одного номера периоды действующих</tspan>
+  </text>
+  <text id="n1" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="742.0" y="610.100">броней не могут пересекаться.</tspan>
+  </text>
+  <text id="n2" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="742.0" y="634.100">День выезда свободен для заезда.</tspan>
+  </text>
+  <text id="n3" fill="#000000" font-family="Times New Roman, serif" font-size="15" font-weight="normal" xml:space="preserve">
+    <tspan x="742.0" y="658.100">Отмена освобождает занятые ночи.</tspan>
+  </text>
+</svg>
