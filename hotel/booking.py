@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import date
+from enum import Enum
 from threading import Lock
 
 
@@ -9,26 +10,87 @@ def periods_overlap(start: date, end: date, other_start: date, other_end: date) 
     return max(start, other_start) < min(end, other_end)
 
 
+def stay_price(arrival: date, departure: date, nightly_rate: int) -> int:
+    return (departure - arrival).days * nightly_rate
+
+
+class BookingRefusal(Enum):
+    ROOM_NOT_FOUND = "Комната не найдена"
+    GUEST_NOT_FOUND = "Гость не найден"
+    INVALID_DATES = "Дата выезда должна быть позже даты заезда"
+    INVALID_GUESTS = "Число гостей должно быть положительным"
+    OVER_CAPACITY = "Число гостей превышает вместимость номера"
+    OCCUPIED = "Номер занят на выбранные даты"
+
+
+@dataclass(frozen=True)
+class Guest:
+    id: int
+    name: str
+
+
 @dataclass(frozen=True)
 class Room:
     number: str
     capacity: int
     nightly_rate: int  # Цена за ночь в рублях.
 
+    def check_availability(
+        self,
+        arrival: date,
+        departure: date,
+        guests: int,
+        occupied: Iterable[tuple[date, date]],
+    ) -> BookingRefusal | None:
+        if arrival >= departure:
+            return BookingRefusal.INVALID_DATES
+        if guests < 1:
+            return BookingRefusal.INVALID_GUESTS
+        if guests > self.capacity:
+            return BookingRefusal.OVER_CAPACITY
+        if any(
+            periods_overlap(arrival, departure, booked_from, booked_until)
+            for booked_from, booked_until in occupied
+        ):
+            return BookingRefusal.OCCUPIED
+        return None
+
 
 @dataclass(frozen=True)
-class Booking:
-    id: int
+class BookingTerms:
+    """Согласованные условия до выдачи номера брони."""
+
     room: Room
-    guest: str
+    guest: Guest
     guests: int
     arrival: date
     departure: date
-    cancelled: bool = False
 
     @property
     def total_price(self) -> int:
-        return (self.departure - self.arrival).days * self.room.nightly_rate
+        return stay_price(self.arrival, self.departure, self.room.nightly_rate)
+
+
+@dataclass(frozen=True)
+class Booking(BookingTerms):
+    id: int
+    cancelled: bool = False
+
+
+def prepare_booking(
+    room: Room,
+    guest: Guest,
+    guests: int,
+    arrival: date,
+    departure: date,
+    occupied: Iterable[tuple[date, date]],
+) -> BookingTerms | BookingRefusal:
+    if guest.id <= 0 or not guest.name.strip():
+        return BookingRefusal.GUEST_NOT_FOUND
+    refusal = room.check_availability(arrival, departure, guests, occupied)
+    if refusal is not None:
+        return refusal
+    return BookingTerms(room, guest, guests, arrival, departure)
 
 
 class BookingDesk:
@@ -40,43 +102,43 @@ class BookingDesk:
         self._next_id = 1
         self._lock = Lock()
 
-    def _available(
-        self, room: Room, arrival: date, departure: date, guests: int
-    ) -> bool:
-        return (
-            arrival < departure
-            and 0 < guests <= room.capacity
-            and not any(
-                booking.room == room
-                and not booking.cancelled
-                and periods_overlap(
-                    arrival, departure, booking.arrival, booking.departure
-                )
-                for booking in self._bookings.values()
-            )
-        )
+    def _occupied(self, number: str) -> Iterable[tuple[date, date]]:
+        for booking in self._bookings.values():
+            if booking.room.number == number and not booking.cancelled:
+                yield booking.arrival, booking.departure
 
     def find_rooms(self, arrival: date, departure: date, guests: int) -> list[Room]:
         with self._lock:
             return [
                 room
                 for room in self._rooms.values()
-                if self._available(room, arrival, departure, guests)
+                if room.check_availability(
+                    arrival, departure, guests, self._occupied(room.number)
+                )
+                is None
             ]
 
     def confirm(
-        self, number: str, guest: str, guests: int, arrival: date, departure: date
+        self, number: str, guest: Guest, guests: int, arrival: date, departure: date
     ) -> Booking | None:
         """Возвращает подтверждённую бронь или None при отказе."""
         with self._lock:
             room = self._rooms.get(number)
-            if not guest.strip() or room is None:
+            if room is None:
                 return None
-            if not self._available(room, arrival, departure, guests):
+            terms = prepare_booking(
+                room, guest, guests, arrival, departure, self._occupied(number)
+            )
+            if isinstance(terms, BookingRefusal):
                 return None
             booking_id = self._next_id
             booking = Booking(
-                booking_id, room, guest.strip(), guests, arrival, departure
+                terms.room,
+                terms.guest,
+                terms.guests,
+                terms.arrival,
+                terms.departure,
+                id=booking_id,
             )
             self._bookings[booking_id] = booking
             self._next_id += 1

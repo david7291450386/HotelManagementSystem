@@ -14,13 +14,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from hotel.booking import BookingRefusal
 from hotel.storage import (
     BookingRecord,
-    GuestRecord,
-    RoomRecord,
     cancel_booking,
-    confirm_booking,
     find_rooms,
+    reserve_room,
 )
 
 
@@ -94,7 +93,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
     )
     def book(request: BookingRequest) -> BookingView:
         with sessions.begin() as session:
-            booking = confirm_booking(
+            booking = reserve_room(
                 session,
                 request.room_number,
                 request.guest_id,
@@ -102,16 +101,14 @@ def create_app(database_url: str | None = None) -> FastAPI:
                 request.arrival,
                 request.departure,
             )
-            if booking is not None:
-                return BookingView.model_validate(booking)
-            room = session.get(RoomRecord, request.room_number)
-            if room is None:
-                raise HTTPException(404, "Комната не найдена")
-            if session.get(GuestRecord, request.guest_id) is None:
-                raise HTTPException(404, "Гость не найден")
-            if request.guests > room.capacity:
-                raise HTTPException(422, "Число гостей превышает вместимость номера")
-            raise HTTPException(409, "Номер занят на выбранные даты")
+            if isinstance(booking, BookingRefusal):
+                status = {
+                    BookingRefusal.ROOM_NOT_FOUND: 404,
+                    BookingRefusal.GUEST_NOT_FOUND: 404,
+                    BookingRefusal.OCCUPIED: 409,
+                }.get(booking, 422)
+                raise HTTPException(status, booking.value)
+            return BookingView.model_validate(booking)
 
     @app.get("/bookings/{booking_id}", summary="Посмотреть бронь")
     def details(booking_id: int) -> BookingView:
