@@ -3,7 +3,16 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from threading import Barrier
 
-from hotel.booking import Booking, BookingDesk, Guest, Room, periods_overlap
+from hotel.booking import (
+    Booking,
+    BookingDesk,
+    BookingRefusal,
+    BookingTerms,
+    Guest,
+    Room,
+    periods_overlap,
+    prepare_booking,
+)
 
 DAVID = Guest(1, "Давид")
 ANNA = Guest(2, "Анна")
@@ -29,6 +38,29 @@ class BookingPeriodTests(unittest.TestCase):
                 self.assertFalse(periods_overlap(ARRIVAL, NEXT_DAY, start, end))
 
 
+class BookingTermsTests(unittest.TestCase):
+    def test_existing_stay_blocks_shared_night_but_allows_next_arrival(self) -> None:
+        room = Room("204", 2, 3000)
+        occupied = [(ARRIVAL, DEPARTURE)]
+        conflict = prepare_booking(room, ANNA, 2, MIDDLE, NEXT_DAY, occupied)
+        self.assertEqual(conflict, BookingRefusal.OCCUPIED)
+        terms = prepare_booking(room, ANNA, 2, DEPARTURE, NEXT_DAY, occupied)
+        self.assertIsInstance(terms, BookingTerms)
+        self.assertEqual(terms.total_price, 3000)
+
+    def test_invalid_requests_return_specific_refusals(self) -> None:
+        room = Room("204", 2, 3000)
+        for guest, count, end, expected in [
+            (Guest(0, ANNA.name), 1, DEPARTURE, BookingRefusal.GUEST_NOT_FOUND),
+            (ANNA, 1, ARRIVAL, BookingRefusal.INVALID_DATES),
+            (ANNA, 0, DEPARTURE, BookingRefusal.INVALID_GUESTS),
+            (ANNA, 3, DEPARTURE, BookingRefusal.OVER_CAPACITY),
+        ]:
+            with self.subTest(expected=expected):
+                result = prepare_booking(room, guest, count, ARRIVAL, end, [])
+                self.assertEqual(result, expected)
+
+
 class BookingDeskTests(unittest.TestCase):
     def setUp(self) -> None:
         self.double = Room("204", 2, 3000)
@@ -46,6 +78,14 @@ class BookingDeskTests(unittest.TestCase):
         self.assertEqual(booking.guest, DAVID)
         self.assertEqual(booking.total_price, 6000)
         self.assertFalse(booking.cancelled)
+
+    def test_bookings_keep_distinct_guests_with_the_same_name(self) -> None:
+        other_guest = Guest(4, ANNA.name)
+        first = self.desk.confirm("204", ANNA, 1, ARRIVAL, DEPARTURE)
+        second = self.desk.confirm("204", other_guest, 1, DEPARTURE, NEXT_DAY)
+        assert first is not None and second is not None
+        self.assertEqual((first.guest.id, second.guest.id), (ANNA.id, other_guest.id))
+        self.assertEqual(first.guest.name, second.guest.name)
 
     def test_conflict_blocks_only_the_booked_room_and_nights(self) -> None:
         self.desk.confirm("204", DAVID, 2, ARRIVAL, DEPARTURE)
