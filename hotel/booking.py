@@ -28,6 +28,12 @@ class Guest:
     id: int
     name: str
 
+    def __post_init__(self) -> None:
+        if self.id <= 0:
+            raise ValueError("ID гостя должен быть положительным")
+        if not self.name.strip():
+            raise ValueError("Имя гостя не может быть пустым")
+
 
 @dataclass(frozen=True)
 class Room:
@@ -85,8 +91,6 @@ def prepare_booking(
     departure: date,
     occupied: Iterable[tuple[date, date]],
 ) -> BookingTerms | BookingRefusal:
-    if guest.id <= 0 or not guest.name.strip():
-        return BookingRefusal.GUEST_NOT_FOUND
     refusal = room.check_availability(arrival, departure, guests, occupied)
     if refusal is not None:
         return refusal

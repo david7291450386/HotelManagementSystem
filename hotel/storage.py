@@ -99,6 +99,11 @@ def reserve_room(
     guest = session.get(GuestRecord, guest_id)
     if guest is None:
         return BookingRefusal.GUEST_NOT_FOUND
+    try:
+        booking_guest = Guest(guest.id, guest.name)
+    except ValueError:
+        # В старой карточке могло сохраниться имя из одних табуляций.
+        return BookingRefusal.GUEST_NOT_FOUND
     # Если самая ранняя из этих броней начинается в день выезда или позже,
     # ни одна из следующих броней тоже не пересечётся с запрошенными ночами.
     occupied = (
@@ -113,7 +118,7 @@ def reserve_room(
     )
     terms = prepare_booking(
         Room(room.number, room.capacity, room.nightly_rate),
-        Guest(guest.id, guest.name),
+        booking_guest,
         guests,
         arrival,
         departure,

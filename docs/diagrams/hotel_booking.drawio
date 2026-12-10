@@ -35,7 +35,7 @@
         <mxCell id="terms" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;rounded=0;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;">
           <mxGeometry x="397" y="98" width="315" height="162" as="geometry" />
         </mxCell>
-        <mxCell id="termsname" parent="terms" vertex="1" value="BookingTerms" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=23;fontStyle=1;html=0;align=center;verticalAlign=middle;">
+        <mxCell id="termsname" parent="terms" vertex="1" value="«ValueObject» BookingTerms" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=23;fontStyle=1;html=0;align=center;verticalAlign=middle;">
           <mxGeometry x="0" y="0" width="315" height="44" as="geometry" />
         </mxCell>
         <mxCell id="edge3" parent="terms" vertex="1" style="shape=line;strokeColor=#000000;strokeWidth=1.5;">
@@ -86,7 +86,7 @@
         <mxCell id="desk" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;rounded=0;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;">
           <mxGeometry x="28" y="351" width="262" height="149" as="geometry" />
         </mxCell>
-        <mxCell id="deskname" parent="desk" vertex="1" value="BookingDesk" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=23;fontStyle=1;html=0;align=center;verticalAlign=middle;">
+        <mxCell id="deskname" parent="desk" vertex="1" value="«Service» BookingDesk" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=23;fontStyle=1;html=0;align=center;verticalAlign=middle;">
           <mxGeometry x="0" y="0" width="262" height="44" as="geometry" />
         </mxCell>
         <mxCell id="edge6" parent="desk" vertex="1" style="shape=line;strokeColor=#000000;strokeWidth=1.5;">
@@ -157,6 +157,24 @@
         </mxCell>
         <mxCell id="rule-body" parent="1" vertex="1" value="У номера может быть только одна действующая бронь на каждую ночь. День выезда свободен для нового заезда." style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=18;fontStyle=0;html=0;align=center;verticalAlign=middle;">
           <mxGeometry x="28" y="562" width="1054" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="status-enum" parent="1" vertex="1" value="" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;rounded=0;fontColor=#000000;fontFamily=Times New Roman;fontSize=20;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="805" y="280" width="280" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="status-kind" parent="status-enum" vertex="1" value="«enumeration»" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=17;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="0" y="8" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="status-name" parent="status-enum" vertex="1" value="BookingStatus" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=23;fontStyle=1;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="0" y="33" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="status-divider" parent="status-enum" vertex="1" style="shape=line;strokeColor=#000000;strokeWidth=1.5;">
+          <mxGeometry x="0" y="69" width="280" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="status-values" parent="status-enum" vertex="1" value="PENDING&#10;CONFIRMED&#10;CANCELLED&#10;CHECKED_IN&#10;CHECKED_OUT" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=18;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="0" y="70" width="280" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="status-scope" parent="1" vertex="1" value="Проектная модель" style="fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;text;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Times New Roman;fontSize=17;fontStyle=0;html=0;align=center;verticalAlign=middle;">
+          <mxGeometry x="805" y="249" width="280" height="28" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

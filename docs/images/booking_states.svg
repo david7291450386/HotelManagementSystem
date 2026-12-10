@@ -10,15 +10,19 @@
       <path d="M1 1 L9 5 L1 9" fill="none" stroke="black" />
     </marker>
   </defs>
-  <text x="455.0" y="48.52" font-family="Times New Roman, serif" font-size="28" font-weight="bold" text-anchor="middle">Состояния брони</text>
+  <text x="455.0" y="48.52" font-family="Times New Roman, serif" font-size="28" font-weight="bold" text-anchor="middle">Состояния брони в текущей версии</text>
   <ellipse cx="67.0" cy="175.0" rx="11.0" ry="11.0" stroke="black" stroke-width="1.5" fill="black" />
   <rect x="183" y="137" width="231" height="76" rx="13.299999999999999" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="298.5" y="182.48" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">Подтверждена</text>
+  <text x="298.5" y="195" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">CONFIRMED</text>
   <rect x="610" y="137" width="224" height="76" rx="13.299999999999999" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="722.0" y="182.48" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">Отменена</text>
+  <text x="722.0" y="195" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">CANCELLED</text>
   <polyline points="78,175.0 183,175.0" stroke="black" stroke-width="1.5" fill="none" marker-end="url(#filled)" />
   <polyline points="414,175.0 610,175.0" stroke="black" stroke-width="1.5" fill="none" marker-end="url(#filled)" />
   <text x="512.0" y="153.12" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">Отменить бронь</text>
   <polyline points="789.2,213 789.2,270 654.8,270 654.8,213" stroke="black" stroke-width="1.5" fill="none" marker-end="url(#filled)" />
   <text x="721.5" y="301.12" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">Повторная отмена</text>
+  <text x="298.5" y="170" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">Подтверждена</text>
+  <text x="722.0" y="170" font-family="Times New Roman, serif" font-size="22" font-weight="normal" text-anchor="middle">Отменена</text>
+  <text x="126.5" y="156.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">Создание</text>
+  <text x="455.0" y="91.12" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">Реализованы подтверждение при создании и отмена брони.</text>
 </svg>

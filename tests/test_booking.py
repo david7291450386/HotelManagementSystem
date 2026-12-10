@@ -38,6 +38,18 @@ class BookingPeriodTests(unittest.TestCase):
                 self.assertFalse(periods_overlap(ARRIVAL, NEXT_DAY, start, end))
 
 
+class GuestTests(unittest.TestCase):
+    def test_guest_requires_positive_id(self) -> None:
+        for guest_id in (0, -1):
+            with self.subTest(guest_id=guest_id), self.assertRaises(ValueError):
+                Guest(guest_id, "Анна")
+
+    def test_guest_rejects_blank_name(self) -> None:
+        for name in ("", " ", "\t"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                Guest(1, name)
+
+
 class BookingTermsTests(unittest.TestCase):
     def test_existing_stay_blocks_shared_night_but_allows_next_arrival(self) -> None:
         room = Room("204", 2, 3000)
@@ -51,7 +63,6 @@ class BookingTermsTests(unittest.TestCase):
     def test_invalid_requests_return_specific_refusals(self) -> None:
         room = Room("204", 2, 3000)
         for guest, count, end, expected in [
-            (Guest(0, ANNA.name), 1, DEPARTURE, BookingRefusal.GUEST_NOT_FOUND),
             (ANNA, 1, ARRIVAL, BookingRefusal.INVALID_DATES),
             (ANNA, 0, DEPARTURE, BookingRefusal.INVALID_GUESTS),
             (ANNA, 3, DEPARTURE, BookingRefusal.OVER_CAPACITY),
@@ -106,9 +117,6 @@ class BookingDeskTests(unittest.TestCase):
                 self.assertEqual(self.desk.find_rooms(start, end, guests), [])
                 self.assertIsNone(self.desk.confirm("204", ANNA, guests, start, end))
         self.assertIsNone(self.desk.confirm("999", ANNA, 1, ARRIVAL, DEPARTURE))
-        self.assertIsNone(
-            self.desk.confirm("204", Guest(4, " "), 1, ARRIVAL, DEPARTURE)
-        )
         self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 2), [self.double])
 
     def test_cancel_releases_dates_and_preserves_new_booking(self) -> None:
