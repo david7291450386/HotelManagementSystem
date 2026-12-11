@@ -91,3 +91,12 @@ class BookingApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/bookings/0").status_code, 404)
         self.assertEqual(self.client.post("/bookings/0/cancel").status_code, 404)
         self.assertIn(self.number, self.available_numbers())
+
+    def test_existing_guest_with_blank_name_cannot_book(self) -> None:
+        with Session(self.engine) as session, session.begin():
+            guest = session.get(GuestRecord, self.guest_id)
+            assert guest is not None
+            guest.name = "\t"
+        response = self.client.post("/bookings", json=self.request)
+        self.assertEqual(response.status_code, 404)
+        self.assertIn(self.number, self.available_numbers())

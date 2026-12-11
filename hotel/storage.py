@@ -8,6 +8,8 @@ from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
+from hotel.booking import BookingRefusal, Guest, Room, prepare_booking, stay_price
+
 
 class Base(DeclarativeBase):
     pass
@@ -59,7 +61,7 @@ class BookingRecord(Base):
 
     @property
     def total_price(self) -> int:
-        return (self.departure - self.arrival).days * self.nightly_rate
+        return stay_price(self.arrival, self.departure, self.nightly_rate)
 
 
 def find_rooms(
@@ -77,36 +79,60 @@ def find_rooms(
     return list(session.scalars(rooms.order_by(RoomRecord.number)))
 
 
-def confirm_booking(
+def reserve_room(
     session: Session,
     number: str,
     guest_id: int,
     guests: int,
     arrival: date,
     departure: date,
-) -> BookingRecord | None:
+) -> BookingRecord | BookingRefusal:
     """Сохраняет бронь по действующему тарифу в транзакции вызывающего кода."""
-    if arrival >= departure or guests < 1:
-        return None
     room = session.scalar(
         select(RoomRecord)
         .where(RoomRecord.number == number)
         .with_for_update()
         .execution_options(populate_existing=True)
     )
-    if (
-        room is None
-        or guests > room.capacity
-        or session.get(GuestRecord, guest_id) is None
-    ):
-        return None
+    if room is None:
+        return BookingRefusal.ROOM_NOT_FOUND
+    guest = session.get(GuestRecord, guest_id)
+    if guest is None:
+        return BookingRefusal.GUEST_NOT_FOUND
+    try:
+        booking_guest = Guest(guest.id, guest.name)
+    except ValueError:
+        # В старой карточке могло сохраниться имя из одних табуляций.
+        return BookingRefusal.GUEST_NOT_FOUND
+    # Если самая ранняя из этих броней начинается в день выезда или позже,
+    # ни одна из следующих броней тоже не пересечётся с запрошенными ночами.
+    occupied = (
+        select(BookingRecord.arrival, BookingRecord.departure)
+        .where(
+            BookingRecord.room_number == number,
+            BookingRecord.cancelled.is_(False),
+            BookingRecord.departure > arrival,
+        )
+        .order_by(BookingRecord.arrival)
+        .limit(1)
+    )
+    terms = prepare_booking(
+        Room(room.number, room.capacity, room.nightly_rate),
+        booking_guest,
+        guests,
+        arrival,
+        departure,
+        session.execute(occupied).tuples(),
+    )
+    if isinstance(terms, BookingRefusal):
+        return terms
     booking = BookingRecord(
-        room_number=number,
-        guest_id=guest_id,
-        guests=guests,
-        arrival=arrival,
-        departure=departure,
-        nightly_rate=room.nightly_rate,
+        room_number=terms.room.number,
+        guest_id=terms.guest.id,
+        guests=terms.guests,
+        arrival=terms.arrival,
+        departure=terms.departure,
+        nightly_rate=terms.room.nightly_rate,
     )
     try:
         with session.begin_nested():
@@ -117,9 +143,22 @@ def confirm_booking(
             isinstance(error.orig, ExclusionViolation)
             and error.orig.diag.constraint_name == "booking_room_nights"
         ):
-            return None
+            return BookingRefusal.OCCUPIED
         raise
     return booking
+
+
+def confirm_booking(
+    session: Session,
+    number: str,
+    guest_id: int,
+    guests: int,
+    arrival: date,
+    departure: date,
+) -> BookingRecord | None:
+    """Возвращает запись брони или None при отказе."""
+    result = reserve_room(session, number, guest_id, guests, arrival, departure)
+    return result if isinstance(result, BookingRecord) else None
 
 
 def cancel_booking(session: Session, booking_id: int) -> BookingRecord | None:
