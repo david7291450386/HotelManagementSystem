@@ -29,11 +29,13 @@
   <text x="554.5" y="192.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">arrival: date</text>
   <text x="554.5" y="217.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">departure: date</text>
   <text x="554.5" y="242.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">/total_price: int</text>
-  <rect x="826" y="137" width="255" height="112" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="953.5" y="166.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Guest</text>
-  <polyline points="826,182.0 1081,182.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="953.5" y="206.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">id: int {id}</text>
-  <text x="953.5" y="231.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">name: str</text>
+  <rect x="826" y="92" width="255" height="148" rx="0" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="953.5" y="121.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Guest</text>
+  <polyline points="826,137 1081,137" stroke="black" stroke-width="1.5" fill="none" />
+  <text x="953.5" y="161.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">id: int {id}</text>
+  <text x="953.5" y="186.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">name: str</text>
+  <polyline points="826,199 1081,199" stroke="black" stroke-width="1.5" fill="none" />
+  <text x="953.5" y="224.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle" text-decoration="underline">validate_name(name: str)</text>
   <rect x="397" y="359" width="315" height="112" rx="0" stroke="black" stroke-width="1.5" fill="white" />
   <text x="554.5" y="388.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Booking</text>
   <polyline points="397,404.0 712,404.0" stroke="black" stroke-width="1.5" fill="none" />
