@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from hotel.storage import (
     BookingRecord,
     GuestRecord,
+    Occupancy,
     RoomRecord,
     cancel_booking,
     confirm_booking,
@@ -19,6 +20,17 @@ from hotel.storage import (
 
 ARRIVAL = date(2026, 12, 10)
 DEPARTURE = date(2026, 12, 12)
+
+
+class LoadTests(unittest.TestCase):
+    def test_no_rooms(self) -> None:
+        empty = Occupancy({}, 0, {ARRIVAL: 0})
+        self.assertEqual(empty.percent(ARRIVAL), 0.0)
+
+    def test_percent_is_rounded_per_night(self) -> None:
+        week = Occupancy({"101": [ARRIVAL, DEPARTURE]}, 3, {ARRIVAL: 1, DEPARTURE: 3})
+        self.assertEqual(week.percent(ARRIVAL), 33.3)
+        self.assertEqual(week.percent(DEPARTURE), 100.0)
 
 
 @unittest.skipUnless(os.getenv("TEST_DATABASE_URL"), "Требуется тестовая PostgreSQL")

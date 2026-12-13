@@ -2,7 +2,8 @@ const $ = (id) => document.getElementById(id);
 const search = $("search-form");
 const book = $("book-form");
 const lookup = $("lookup-form");
-const dialog = document.querySelector("dialog");
+const dialog = $("cancel-confirm").closest("dialog");
+const deleteDialog = $("delete-dialog");
 const money = new Intl.NumberFormat("ru-RU", {
   style: "currency", currency: "RUB", maximumFractionDigits: 0,
 });
@@ -30,6 +31,14 @@ function el(tag, value, className) {
 function showError(message = "") {
   $("error").textContent = message;
   $("error").hidden = !message;
+  $("notice").hidden = true;
+  if (message) $("error").scrollIntoView({ block: "nearest" });
+}
+
+function notify(message) {
+  $("notice").textContent = message;
+  $("notice").hidden = false;
+  $("notice").scrollIntoView({ block: "nearest" });
 }
 
 function show(page) {
@@ -59,8 +68,27 @@ async function request(path, options) {
     throw new Error(typeof body.detail === "string" ? body.detail :
       "Не удалось выполнить запрос. Проверьте данные и доступность сервера.");
   }
-  return response.json();
+  return response.status === 204 ? null : response.json();
 }
+
+function send(path, method, data) {
+  return request(path, {
+    method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+  });
+}
+
+function confirmDelete(description, path, afterDelete) {
+  $("delete-question").textContent = description;
+  $("delete-confirm").onclick = event => {
+    deleteDialog.close();
+    run(event.currentTarget, async () => {
+      await request(path, { method: "DELETE" });
+      await afterDelete();
+    }, true);
+  };
+  deleteDialog.showModal();
+}
+$("delete-back").onclick = () => deleteDialog.close();
 
 async function run(button, task, mutation = false) {
   if (mutating || button.disabled) return;
@@ -129,6 +157,90 @@ function renderRooms(rooms) {
   }
 }
 
+const roomForm = $("room-form");
+const roomPath = number => "/rooms/" + encodeURIComponent(number);
+
+function editRoom(item) {
+  roomForm.reset();
+  const fields = roomForm.elements;
+  fields.number.readOnly = Boolean(item);
+  $("room-heading").textContent = item ? "Изменение номера" : "Новый номер";
+  $("room-save").textContent = item ? "Сохранить изменения" : "Добавить номер";
+  $("room-reset").hidden = !item;
+  if (item) {
+    fields.number.value = item.number;
+    fields.capacity.value = item.capacity;
+    fields.nightly_rate.value = item.nightly_rate;
+    fields.capacity.focus();
+  }
+}
+
+async function loadInventory() {
+  const token = ++revision;
+  const list = $("room-list");
+  list.textContent = "Загружаем номера…";
+  $("room-count").textContent = "";
+  try {
+    const items = await request("/rooms");
+    if (token !== revision) return;
+    items.sort((a, b) => a.number.localeCompare(b.number, "ru", { numeric: true }));
+    $("room-count").textContent = "Номеров: " + items.length;
+    list.replaceChildren();
+    if (!items.length) list.append(el("p", "Добавьте первый номер, чтобы открыть бронирование."));
+    for (const item of items) {
+      const card = el("article", "", "panel room");
+      const edit = el("button", "Изменить", "secondary");
+      const remove = el("button", "Удалить", "danger");
+      edit.onclick = () => {
+        showError();
+        editRoom(item);
+      };
+      remove.onclick = () => confirmDelete("Номер " + item.number, roomPath(item.number), async () => {
+        $("results").replaceChildren();
+        if (roomForm.elements.number.value === item.number) editRoom();
+        await loadInventory();
+        notify("Номер " + item.number + " удалён.");
+      });
+      const actions = el("div", "", "actions");
+      actions.append(edit, remove);
+      card.append(el("strong", "Номер " + item.number),
+        metric("Вместимость", countLabel(item.capacity, { one: "место", few: "места", many: "мест" })),
+        metric("За ночь", money.format(item.nightly_rate)), actions);
+      list.append(card);
+    }
+  } catch (error) {
+    if (token !== revision) return;
+    list.replaceChildren();
+    showError(error.message);
+  }
+}
+
+$("nav-rooms").onclick = () => {
+  show("rooms");
+  editRoom();
+  loadInventory();
+};
+$("room-reset").onclick = () => {
+  showError();
+  editRoom();
+};
+roomForm.onsubmit = event => {
+  event.preventDefault();
+  const fields = roomForm.elements;
+  const editing = fields.number.readOnly;
+  const number = editing ? fields.number.value : fields.number.value.trim();
+  if (!number) return showError("Введите номер комнаты.");
+  const values = { capacity: fields.capacity.valueAsNumber, nightly_rate: fields.nightly_rate.valueAsNumber };
+  run(event.submitter, async () => {
+    if (editing) await send(roomPath(number), "PUT", values);
+    else await send("/rooms", "POST", { number, ...values });
+    $("results").replaceChildren();
+    editRoom();
+    await loadInventory();
+    notify("Номер " + number + (editing ? " изменён." : " добавлен."));
+  }, true);
+};
+
 function details(result, title) {
   booking = result;
   $("detail-title").textContent = title;
@@ -167,6 +279,35 @@ function openGuestCard(card) {
     selectedGuest = card;
     show("search");
   };
+  const path = "/guests/" + card.id;
+  const form = $("guest-update");
+  const toggleEdit = editing => {
+    form.hidden = !editing;
+    $("guest-actions").hidden = editing;
+    if (editing) {
+      form.elements.name.value = card.name;
+      form.elements.name.focus();
+    }
+  };
+  toggleEdit(false);
+  $("guest-edit").onclick = () => { showError(); toggleEdit(true); };
+  $("guest-reset").onclick = () => { showError(); toggleEdit(false); };
+  form.onsubmit = event => {
+    event.preventDefault();
+    const name = form.elements.name.value.trim();
+    if (!name) return showError("Введите имя гостя.");
+    run(event.submitter, async () => {
+      const updated = await send(path, "PUT", { name });
+      openGuestCard({ ...card, ...updated });
+      notify("Имя гостя изменено.");
+    }, true);
+  };
+  $("guest-delete").onclick = () => confirmDelete(
+    card.name + " · Карточка № " + card.id, path, () => {
+      selectedGuest = null;
+      openGuests(false);
+      notify("Карточка удалена.");
+    });
   show("guest-card");
 }
 
@@ -227,10 +368,7 @@ $("guest-create").onsubmit = event => {
   const name = event.target.elements.name.value.trim();
   if (!name) return showError("Введите имя гостя.");
   run(event.submitter, async () => {
-    const guest = await request("/guests", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name }),
-    });
+    const guest = await send("/guests", "POST", { name });
     if (choosingGuest) chooseGuest(guest);
     else openGuestCard({ ...guest, bookings: [] });
   }, true);
@@ -243,13 +381,43 @@ const nightFormat = new Intl.DateTimeFormat("ru-RU", {
   weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
 });
 
-function renderCalendar({ dates, rooms }) {
+function renderLoad(total, daily) {
+  const chart = $("load-chart");
+  chart.replaceChildren();
+  const percent = value => value.toLocaleString("ru-RU") + "%";
+  function select(index) {
+    const day = daily[index];
+    $("load-night").textContent = "Ночь " + dateLabel(day.night);
+    rows("load-summary", [
+      ["Всего мест", total], ["Забронировано мест", day.booked_beds],
+      ["Загрузка", percent(day.percent)],
+    ]);
+    [...chart.children].forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
+  }
+  daily.forEach((day, i) => {
+    const label = percent(day.percent);
+    const button = el("button", "", "night");
+    button.setAttribute("aria-label", dateLabel(day.night) + ", загрузка " + label);
+    const track = el("span", "", "track");
+    const bar = el("span", "", "fill");
+    bar.style.height = day.percent + "%";
+    track.append(bar);
+    button.append(el("strong", label), track, el("span", nightFormat.format(new Date(day.night))));
+    button.onclick = () => select(i);
+    chart.append(button);
+  });
+  select(0);
+  $("load").hidden = false;
+}
+
+function renderCalendar({ dates, rooms, total_beds, daily }) {
   const numbers = Object.keys(rooms).sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
   if (!numbers.length) {
     calendarMessage.textContent = "В базе гостиницы пока нет номеров.";
     return;
   }
   calendarMessage.textContent = "";
+  renderLoad(total_beds, daily);
   const table = document.createElement("table");
   table.createCaption().textContent = "Ночи с " + dateLabel(dates[0]) + " по " + dateLabel(dates.at(-1));
   const header = table.createTHead().insertRow();
@@ -274,6 +442,7 @@ function renderCalendar({ dates, rooms }) {
 
 async function loadCalendar() {
   const token = ++revision;
+  $("load").hidden = true;
   calendarGrid.replaceChildren();
   showError();
   calendarMessage.textContent = "Загружаем календарь…";
@@ -295,6 +464,7 @@ $("nav-calendar").onclick = () => {
 calendarStart.value = localDate(0);
 calendarStart.oninput = () => {
   revision++;
+  $("load").hidden = true;
   calendarGrid.replaceChildren();
   calendarMessage.textContent = "";
   showError();
@@ -334,9 +504,9 @@ book.onsubmit = (event) => {
     return;
   }
   run(event.submitter, async () => {
-    const result = await request("/bookings", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...stay, room_number: room.number, guest_id: selectedGuest.id }),
+    const result = await send("/bookings", "POST", {
+      ...stay, room_number: room.number, guest_id: selectedGuest.id,
+      expected_nightly_rate: room.nightly_rate,
     });
     $("results").replaceChildren();
     book.reset();

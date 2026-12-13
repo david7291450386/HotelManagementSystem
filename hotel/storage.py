@@ -1,5 +1,6 @@
 """Хранение номеров, карточек гостей и бронирований в PostgreSQL."""
 
+from dataclasses import dataclass
 from datetime import date, timedelta
 
 from psycopg.errors import ExclusionViolation
@@ -64,10 +65,28 @@ class BookingRecord(Base):
         return stay_price(self.arrival, self.departure, self.nightly_rate)
 
 
-def occupied_nights(session: Session, first: date, last: date) -> dict[str, list[date]]:
-    """Возвращает каждый номер и занятые ночи в окне от first до last включительно."""
+@dataclass
+class Occupancy:
+    rooms: dict[str, list[date]]
+    total_beds: int
+    booked_beds: dict[date, int]
+
+    def percent(self, night: date) -> float:
+        if not self.total_beds:
+            return 0.0
+        return round(self.booked_beds[night] * 100 / self.total_beds, 1)
+
+
+def occupancy_for(session: Session, first: date, last: date) -> Occupancy:
+    """Календарь и загрузка из одного снимка данных за ночи от first до last."""
     stays = (
-        select(RoomRecord.number, BookingRecord.arrival, BookingRecord.departure)
+        select(
+            RoomRecord.number,
+            RoomRecord.capacity,
+            BookingRecord.arrival,
+            BookingRecord.departure,
+            BookingRecord.guests,
+        )
         .outerjoin(
             BookingRecord,
             and_(
@@ -79,14 +98,30 @@ def occupied_nights(session: Session, first: date, last: date) -> dict[str, list
         )
         .order_by(RoomRecord.number, BookingRecord.arrival)
     )
-    rooms: dict[str, list[date]] = {}
-    for number, arrival, departure in session.execute(stays):
-        nights = rooms.setdefault(number, [])
+    counts = {first + timedelta(days=i): 0 for i in range((last - first).days + 1)}
+    result = Occupancy({}, 0, counts)
+    for number, capacity, arrival, departure, guests in session.execute(stays):
+        if number not in result.rooms:
+            result.rooms[number] = []
+            result.total_beds += capacity
         if arrival is not None:
             start = max(first, arrival)
             count = min((departure - start).days, (last - start).days + 1)
-            nights.extend(start + timedelta(days=offset) for offset in range(count))
-    return rooms
+            for offset in range(count):
+                night = start + timedelta(days=offset)
+                result.rooms[number].append(night)
+                result.booked_beds[night] += guests
+    return result
+
+
+def capacity_fits_bookings(session: Session, number: str, capacity: int) -> bool:
+    """Вызывается после блокировки номера, общей с reserve_room."""
+    oversized = select(BookingRecord.id).where(
+        BookingRecord.room_number == number,
+        BookingRecord.cancelled.is_(False),
+        BookingRecord.guests > capacity,
+    )
+    return not session.scalar(oversized.exists().select())
 
 
 def find_rooms(
@@ -121,7 +156,10 @@ def reserve_room(
     )
     if room is None:
         return BookingRefusal.ROOM_NOT_FOUND
-    guest = session.get(GuestRecord, guest_id)
+    # Гостя нельзя удалить между проверкой и записью брони.
+    guest = session.get(
+        GuestRecord, guest_id, with_for_update={"read": True, "key_share": True}
+    )
     if guest is None:
         return BookingRefusal.GUEST_NOT_FOUND
     try:
