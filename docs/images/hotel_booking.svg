@@ -1,79 +1,99 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="630" viewBox="0 0 1110 630" role="img" aria-labelledby="title">
-  <title id="title">Классы доменной модели бронирования</title>
-  <rect width="1110" height="630" fill="white" />
-  <defs>
-    <marker id="filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M1 1 L9 5 L1 9 Z" fill="black" stroke="black" />
-    </marker>
-    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M1 1 L9 5 L1 9" fill="none" stroke="black" />
-    </marker>
-    <marker id="inherits" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
-      <path d="M1 1 L11 6 L1 11 Z" fill="white" stroke="black" />
-    </marker>
-  </defs>
-  <text x="555.0" y="48.52" font-family="Times New Roman, serif" font-size="28" font-weight="bold" text-anchor="middle">Классы доменной модели бронирования</text>
-  <rect x="28" y="115" width="262" height="174" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="159.0" y="144.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Room</text>
-  <polyline points="28,160.0 290,160.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="159.0" y="184.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">number: str {id}</text>
-  <text x="159.0" y="209.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">capacity: int</text>
-  <text x="159.0" y="234.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">nightly_rate: int</text>
-  <polyline points="28,247.0 290,247.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="159.0" y="268.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">check_availability(…)</text>
-  <rect x="397" y="98" width="315" height="162" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="554.5" y="127.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">«ValueObject» BookingTerms</text>
-  <polyline points="397,143.0 712,143.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="554.5" y="167.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">guests: int</text>
-  <text x="554.5" y="192.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">arrival: date</text>
-  <text x="554.5" y="217.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">departure: date</text>
-  <text x="554.5" y="242.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">/total_price: int</text>
-  <rect x="826" y="92" width="255" height="148" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="953.5" y="121.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Guest</text>
-  <polyline points="826,137 1081,137" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="953.5" y="161.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">id: int {id}</text>
-  <text x="953.5" y="186.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">name: str</text>
-  <polyline points="826,199 1081,199" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="953.5" y="224.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle" text-decoration="underline">validate_name(name: str)</text>
-  <rect x="397" y="359" width="315" height="112" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="554.5" y="388.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">Booking</text>
-  <polyline points="397,404.0 712,404.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="554.5" y="428.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">id: int {id}</text>
-  <text x="554.5" y="453.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">cancelled: bool</text>
-  <rect x="28" y="351" width="262" height="149" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="159.0" y="380.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">«Service» BookingDesk</text>
-  <polyline points="28,396.0 290,396.0" stroke="black" stroke-width="1.5" fill="none" />
-  <polyline points="28,408.0 290,408.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="159.0" y="429.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">find_rooms(…)</text>
-  <text x="159.0" y="454.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">confirm(…)</text>
-  <text x="159.0" y="479.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">cancel(…)</text>
-  <polyline points="290,190.0 397,190.0" stroke="black" stroke-width="1.5" fill="none" />
-  <polyline points="712,190.0 826,190.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="301.0" y="179.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">1</text>
-  <text x="373.5" y="179.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">0..*</text>
-  <text x="813.0" y="179.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">1</text>
-  <text x="733.5" y="179.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">0..*</text>
-  <text x="340.5" y="210.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">room</text>
-  <text x="767.5" y="210.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">guest</text>
-  <polyline points="554.5,359 554.5,260" stroke="black" stroke-width="1.5" fill="none" marker-end="url(#inherits)" />
-  <text x="607.5" y="316.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">наследует</text>
-  <polyline points="159.0,351 159.0,289" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="189.0" y="307.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">0..*</text>
-  <text x="82.5" y="320.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">подбирает номера</text>
-  <polyline points="290,415.0 397,415.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="373.5" y="405.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">0..*</text>
-  <text x="343.5" y="436.28" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">ведёт брони</text>
-  <text x="555.0" y="547.64" font-family="Times New Roman, serif" font-size="21" font-weight="bold" text-anchor="middle">Правило занятых ночей</text>
-  <text x="555.0" y="586.12" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">У номера может быть только одна действующая бронь на каждую ночь. День выезда свободен для нового заезда.</text>
-  <rect x="805" y="280" width="280" height="225" rx="0" stroke="black" stroke-width="1.5" fill="white" />
-  <text x="945.0" y="305.78" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">«enumeration»</text>
-  <text x="945.0" y="335.82" font-family="Times New Roman, serif" font-size="23" font-weight="bold" text-anchor="middle">BookingStatus</text>
-  <polyline points="805,350.0 1085,350.0" stroke="black" stroke-width="1.5" fill="none" />
-  <text x="945.0" y="381.86" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">PENDING</text>
-  <text x="945.0" y="402.74" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">CONFIRMED</text>
-  <text x="945.0" y="423.62" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">CANCELLED</text>
-  <text x="945.0" y="444.5" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">CHECKED_IN</text>
-  <text x="945.0" y="465.38" font-family="Times New Roman, serif" font-size="18" font-weight="normal" text-anchor="middle">CHECKED_OUT</text>
-  <text x="945.0" y="268.78" font-family="Times New Roman, serif" font-size="17" font-weight="normal" text-anchor="middle">Проектная модель</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="990" viewBox="0 0 800 990" role="img" aria-labelledby="title desc">
+  <title id="title">Классы системы бронирования</title>
+  <desc id="desc">Условия проживания связывают гостя и номер. Бронь наследует условия и хранит признак отмены. Прикладной сервис BookingDesk работает в памяти. Перечисление BookingStatus относится к проектному расширению.</desc>
+  <rect width="800" height="990" fill="white" />
+  <text x="400" y="38.24" font-family="Times New Roman, serif" font-size="28" font-weight="bold" font-style="normal" text-anchor="middle">Классы системы бронирования</text>
+  <rect x="12" y="98" width="776" height="500" stroke="black" stroke-width="1.5" fill="white" />
+  <rect x="12" y="62" width="204" height="36" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="114.0" y="86.93" font-family="Times New Roman, serif" font-size="21" font-weight="bold" font-style="normal" text-anchor="middle">Доменная модель</text>
+  <rect x="12" y="698" width="378" height="278" stroke="black" stroke-width="1.5" fill="white" />
+  <rect x="12" y="662" width="234" height="36" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="129.0" y="686.93" font-family="Times New Roman, serif" font-size="21" font-weight="bold" font-style="normal" text-anchor="middle">Прикладной уровень</text>
+  <rect x="410" y="698" width="378" height="278" stroke="black" stroke-width="1.5" fill="white" />
+  <rect x="410" y="662" width="259" height="36" stroke="black" stroke-width="1.5" fill="white" />
+  <text x="539.5" y="686.93" font-family="Times New Roman, serif" font-size="21" font-weight="bold" font-style="normal" text-anchor="middle">Проектное расширение</text>
+  <rect x="30" y="120" width="216" height="167" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="138.0" y="148.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Room</text>
+  <line x1="30" y1="161" x2="246" y2="161" stroke="black" stroke-width="1.35" />
+  <text x="138.0" y="188.47" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">number: str {id}</text>
+  <text x="138.0" y="211.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">capacity: int</text>
+  <text x="138.0" y="234.07" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">nightly_rate: int</text>
+  <line x1="30" y1="249" x2="246" y2="249" stroke="black" stroke-width="1.35" />
+  <text x="138.0" y="274.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">check_availability(…)</text>
+  <rect x="310" y="120" width="180" height="176" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="400.0" y="144.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">«ValueObject»</text>
+  <text x="400.0" y="171.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">BookingTerms</text>
+  <line x1="310" y1="184" x2="490" y2="184" stroke="black" stroke-width="1.35" />
+  <text x="400.0" y="212.07" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">guests: int</text>
+  <text x="400.0" y="234.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">arrival: date</text>
+  <text x="400.0" y="257.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">departure: date</text>
+  <text x="400.0" y="280.47" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">/total_price: int</text>
+  <rect x="554" y="120" width="216" height="143" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="662.0" y="148.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Guest</text>
+  <line x1="554" y1="161" x2="770" y2="161" stroke="black" stroke-width="1.35" />
+  <text x="662.0" y="187.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">id: int {id}</text>
+  <text x="662.0" y="210.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">name: str</text>
+  <line x1="554" y1="225" x2="770" y2="225" stroke="black" stroke-width="1.35" />
+  <text x="662.0" y="250.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle" text-decoration="underline">validate_name(name: str)</text>
+  <rect x="30" y="352" width="216" height="224" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="138.0" y="376.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">«enumeration»</text>
+  <text x="138.0" y="403.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">BookingRefusal</text>
+  <line x1="30" y1="416" x2="246" y2="416" stroke="black" stroke-width="1.35" />
+  <text x="138.0" y="445.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">ROOM_NOT_FOUND</text>
+  <text x="138.0" y="468.07" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">GUEST_NOT_FOUND</text>
+  <text x="138.0" y="490.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">INVALID_DATES</text>
+  <text x="138.0" y="513.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">INVALID_GUESTS</text>
+  <text x="138.0" y="536.47" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">OVER_CAPACITY</text>
+  <text x="138.0" y="559.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">OCCUPIED</text>
+  <rect x="310" y="410" width="180" height="105" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="400.0" y="438.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Booking</text>
+  <line x1="310" y1="451" x2="490" y2="451" stroke="black" stroke-width="1.35" />
+  <text x="400.0" y="477.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">id: int {id}</text>
+  <text x="400.0" y="500.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">cancelled: bool</text>
+  <text x="256" y="189.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">1</text>
+  <text x="289" y="189.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">0..*</text>
+  <text x="278" y="223.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="middle">room</text>
+  <text x="544" y="189.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">1</text>
+  <text x="511" y="189.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">0..*</text>
+  <text x="522" y="223.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="middle">guest</text>
+  <polyline points="246,200.0 310,200.0" stroke="black" stroke-width="1.5" fill="none" />
+  <polyline points="490,200.0 554,200.0" stroke="black" stroke-width="1.5" fill="none" />
+  <polyline points="400.0,410 400.0,296" stroke="black" stroke-width="1.5" fill="none" />
+  <path d="M-16 -8 L-1 0 L-16 8 Z" transform="translate(400.0 296) rotate(-90)" fill="white" stroke="black" stroke-width="1.5" />
+  <polyline points="138.0,287 138.0,352" stroke="black" stroke-width="1.5" fill="none" stroke-dasharray="7.5 4.5" />
+  <path d="M-12 -6 L-1 0 L-12 6" transform="translate(138.0 352) rotate(90)" fill="none" stroke="black" stroke-width="1.5" />
+  <path d="M554 372 H752 L770 390 V553 H554 Z M752 372 V390 H770" fill="white" stroke="black" stroke-width="1.4" />
+  <text x="662" y="406.93" font-family="Times New Roman, serif" font-size="21" font-weight="bold" font-style="normal" text-anchor="middle">Статус брони</text>
+  <text x="662" y="439.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">Подтверждена</text>
+  <text x="662" y="462.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">cancelled = false</text>
+  <text x="662" y="504.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">Отменена</text>
+  <text x="662" y="527.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">cancelled = true</text>
+  <polyline points="490,462.5 554,462.5" stroke="black" stroke-width="1.5" fill="none" stroke-dasharray="7.5 4.5" />
+  <rect x="46" y="716" width="310" height="214" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="201.0" y="740.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">«Service»</text>
+  <text x="201.0" y="767.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">BookingDesk</text>
+  <line x1="46" y1="780" x2="356" y2="780" stroke="black" stroke-width="1.35" />
+  <text x="201.0" y="806.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">_rooms: dict[str, Room]</text>
+  <text x="201.0" y="829.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">_bookings: dict[int, Booking]</text>
+  <line x1="46" y1="844" x2="356" y2="844" stroke="black" stroke-width="1.35" />
+  <text x="201.0" y="870.47" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">find_rooms(…)</text>
+  <text x="201.0" y="893.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">confirm(…)</text>
+  <text x="201.0" y="916.07" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">cancel(…)</text>
+  <text x="201" y="959.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="middle">Хранит номера и брони в памяти</text>
+  <rect x="470" y="716" width="258" height="200" stroke="black" stroke-width="1.6" fill="white" />
+  <text x="599.0" y="740.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">«enumeration»</text>
+  <text x="599.0" y="767.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">BookingStatus</text>
+  <line x1="470" y1="780" x2="728" y2="780" stroke="black" stroke-width="1.35" />
+  <text x="599.0" y="808.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">PENDING</text>
+  <text x="599.0" y="831.47" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">CONFIRMED</text>
+  <text x="599.0" y="854.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">CANCELLED</text>
+  <text x="599.0" y="877.07" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">CHECKED_IN</text>
+  <text x="599.0" y="899.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">CHECKED_OUT</text>
+  <text x="599" y="939.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="middle">Вместо cancelled в классе Booking</text>
+  <text x="599" y="962.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="middle">предлагается status: BookingStatus</text>
+  <polyline points="125.4,662 125.4,598" stroke="black" stroke-width="1.5" fill="none" stroke-dasharray="7.5 4.5" />
+  <path d="M-12 -6 L-1 0 L-12 6" transform="translate(125.4 598) rotate(-90)" fill="none" stroke="black" stroke-width="1.5" />
+  <rect x="140.4" y="618.0" width="98" height="24" fill="white" />
+  <text x="189.4" y="636.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">использует</text>
 </svg>

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960" role="img" aria-labelledby="title desc">
+  <title id="title">Архитектура информационной системы «Гостиница»</title>
+  <desc id="desc">Браузер обращается к FastAPI. API использует модуль хранения, доменную модель и SQLAlchemy. Модуль хранения применяет правила бронирования и обращается к PostgreSQL через SQLAlchemy и psycopg. Миграции Alembic обновляют схему базы данных.</desc>
+  <rect width="800" height="960" fill="white" />
+  <text x="400" y="38.24" font-family="Times New Roman, serif" font-size="28" font-weight="bold" font-style="normal" text-anchor="middle">Архитектура информационной системы «Гостиница»</text>
+  <rect x="150" y="64" width="500" height="74" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="620" y="74" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="614" y="78" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="614" y="89" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="400.0" y="94.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Веб-интерфейс администратора</text>
+  <text x="400.0" y="121.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">hotel/web  ·  HTML, CSS, JavaScript</text>
+  <rect x="18" y="236" width="764" height="526" stroke="black" stroke-width="1.4" fill="white" />
+  <rect x="18" y="198" width="282" height="38" stroke="black" stroke-width="1.4" fill="white" />
+  <text x="159" y="223.6" font-family="Times New Roman, serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle">Сервер приложения (Python)</text>
+  <rect x="40" y="258" width="720" height="104" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="730" y="268" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="724" y="272" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="724" y="283" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="400.0" y="288.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">REST API и файлы интерфейса</text>
+  <text x="400.0" y="315.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">hotel/api.py, hotel/errors.py  ·  FastAPI и Pydantic</text>
+  <text x="400.0" y="345.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">Проверка запросов, обработка ошибок и управление транзакциями</text>
+  <rect x="200" y="426" width="400" height="128" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="570" y="436" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="564" y="440" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="564" y="451" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="400.0" y="456.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Операции с данными</text>
+  <text x="400.0" y="483.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">hotel/storage.py</text>
+  <text x="400.0" y="513.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">Поиск номеров, загрузка мест,</text>
+  <text x="400.0" y="537.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">календарь и работа с бронями</text>
+  <rect x="40" y="610" width="336" height="128" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="346" y="620" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="340" y="624" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="340" y="635" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="208.0" y="640.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Доменная модель</text>
+  <text x="208.0" y="667.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">hotel/booking.py</text>
+  <text x="208.0" y="697.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">Проверка условий бронирования</text>
+  <text x="208.0" y="721.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">и расчёт стоимости проживания</text>
+  <rect x="424" y="610" width="336" height="128" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="730" y="620" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="724" y="624" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="724" y="635" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="592.0" y="640.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Доступ к базе данных</text>
+  <text x="592.0" y="667.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">SQLAlchemy и psycopg</text>
+  <text x="592.0" y="697.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">Управление соединениями</text>
+  <text x="592.0" y="721.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle">и выполнение SQL-запросов</text>
+  <rect x="72" y="847" width="272" height="74" stroke="black" stroke-width="1.6" fill="white" />
+  <rect x="314" y="857" width="18" height="24" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="308" y="861" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <rect x="308" y="872" width="11" height="5" stroke="black" stroke-width="1.35" fill="white" />
+  <text x="208.0" y="877.26" font-family="Times New Roman, serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle">Миграции БД</text>
+  <text x="208.0" y="904.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">Alembic</text>
+  <path d="M456 841 a136.0 15 0 0 1 272 0 v86 a136.0 15 0 0 1 -272 0 Z M456 841 a136.0 15 0 0 0 272 0" fill="white" stroke="black" stroke-width="1.6" />
+  <text x="592.0" y="885.59" font-family="Times New Roman, serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle">PostgreSQL</text>
+  <text x="592.0" y="912.6" font-family="Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle">rooms, guests, bookings</text>
+  <line x1="400.0" y1="138" x2="400.0" y2="258" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M394.0 246 L400.0 257 L406.0 246" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="413.0" y="177.5" width="120" height="27" fill="white" />
+  <text x="473.0" y="197.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">HTTP / JSON</text>
+  <line x1="400.0" y1="362" x2="400.0" y2="426" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M394.0 414 L400.0 425 L406.0 414" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="412.0" y="380.5" width="192" height="27" fill="white" />
+  <text x="508.0" y="400.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">поиск и бронирование</text>
+  <line x1="112.0" y1="362" x2="112.0" y2="610" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M106.0 598 L112.0 609 L118.0 598" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="58.0" y="461.0" width="108" height="50" fill="white" />
+  <text x="112.0" y="480.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">проверка</text>
+  <text x="112.0" y="503.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">имени гостя</text>
+  <line x1="688.0" y1="362" x2="688.0" y2="610" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M682.0 598 L688.0 609 L694.0 598" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="641.0" y="461.0" width="94" height="50" fill="white" />
+  <text x="688.0" y="480.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">сеансы БД</text>
+  <text x="688.0" y="503.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">и запросы</text>
+  <line x1="280.0" y1="554" x2="280.0" y2="610" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M274.0 598 L280.0 609 L286.0 598" stroke="black" stroke-width="1.6" fill="none" />
+  <line x1="520.0" y1="554" x2="520.0" y2="610" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M514.0 598 L520.0 609 L526.0 598" stroke="black" stroke-width="1.6" fill="none" />
+  <line x1="592.0" y1="738" x2="592.0" y2="826" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M586.0 814 L592.0 825 L598.0 814" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="603.5" y="777.5" width="47" height="27" fill="white" />
+  <text x="627.0" y="797.27" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">SQL</text>
+  <line x1="344" y1="884.0" x2="456" y2="884.0" stroke="black" stroke-width="1.6" stroke-dasharray="8 4.8" />
+  <path d="M444 878.0 L455 884.0 L444 890.0" stroke="black" stroke-width="1.6" fill="none" />
+  <rect x="353.0" y="827.0" width="94" height="50" fill="white" />
+  <text x="400.0" y="846.87" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">изменение</text>
+  <text x="400.0" y="869.67" font-family="Times New Roman, serif" font-size="19" font-weight="normal" font-style="normal" text-anchor="middle">схемы</text>
+</svg>
