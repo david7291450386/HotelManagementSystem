@@ -17,6 +17,7 @@ class BookingApiTests(unittest.TestCase):
         self.engine = create_engine(url)
         self.addCleanup(self.engine.dispose)
         self.number = uuid4().hex
+        self.extra_guests: list[int] = []
         with Session(self.engine) as session, session.begin():
             guest = GuestRecord(name="Анна")
             session.add_all(
@@ -39,12 +40,41 @@ class BookingApiTests(unittest.TestCase):
                 delete(BookingRecord).where(BookingRecord.room_number == self.number)
             )
             session.execute(delete(RoomRecord).where(RoomRecord.number == self.number))
-            session.execute(delete(GuestRecord).where(GuestRecord.id == self.guest_id))
+            session.execute(
+                delete(GuestRecord).where(
+                    GuestRecord.id.in_([self.guest_id, *self.extra_guests])
+                )
+            )
 
     def available_numbers(self) -> list[str]:
         found = self.client.get("/rooms/available", params=self.stay)
         self.assertEqual(found.status_code, 200)
         return [room["number"] for room in found.json()]
+
+    def test_guest_card_lifecycle(self) -> None:
+        self.assertEqual(
+            self.client.post("/guests", json={"name": " \t"}).status_code, 422
+        )
+        name = f"Гость_{self.number}"
+        for _ in range(2):
+            created = self.client.post("/guests", json={"name": f" {name} "})
+            self.assertEqual(created.status_code, 201)
+            self.extra_guests.append(created.json()["id"])
+            self.assertEqual(created.json()["name"], name)
+        matches = self.client.get("/guests", params={"name": self.number[:12]}).json()
+        self.assertEqual([g["id"] for g in matches], self.extra_guests)
+        first, second = self.extra_guests
+        created = self.client.post(
+            "/bookings", json={**self.request, "guest_id": first}
+        )
+        self.assertEqual(created.status_code, 201)
+        booking = created.json()
+        path = f"/guests/{first}"
+        self.assertEqual(self.client.get(path).json()["bookings"], [booking])
+        self.assertEqual(self.client.get(f"/guests/{second}").json()["bookings"], [])
+        self.client.post(f"/bookings/{booking['id']}/cancel")
+        self.assertTrue(self.client.get(path).json()["bookings"][0]["cancelled"])
+        self.assertEqual(self.client.get("/guests/0").status_code, 404)
 
     def test_booking_lifecycle(self) -> None:
         self.assertEqual(self.client.get("/docs").status_code, 200)
@@ -70,6 +100,38 @@ class BookingApiTests(unittest.TestCase):
         self.assertEqual(
             self.client.post("/bookings", json=self.request).status_code, 201
         )
+
+    def test_occupancy_week(self) -> None:
+        def nights(start: str) -> list[str]:
+            response = self.client.get("/rooms/occupancy", params={"start": start})
+            self.assertEqual(response.status_code, 200)
+            week = response.json()
+            self.assertEqual(week["dates"][0], start)
+            self.assertEqual(len(week["dates"]), 7)
+            return week["rooms"][self.number]
+
+        self.assertEqual(nights("2026-12-10"), [])
+        first = self.client.post("/bookings", json=self.request)
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(nights("2026-12-10"), ["2026-12-10", "2026-12-11"])
+        self.assertEqual(nights("2026-12-04"), ["2026-12-10"])
+        self.assertEqual(nights("2026-12-11"), ["2026-12-11"])
+        self.assertEqual(nights("2026-12-12"), [])
+        second = self.client.post(
+            "/bookings",
+            json={**self.request, "arrival": "2026-12-12", "departure": "2026-12-13"},
+        )
+        self.assertEqual(second.status_code, 201)
+        cancelled = self.client.post(f"/bookings/{first.json()['id']}/cancel")
+        self.assertEqual(cancelled.status_code, 200)
+        self.assertEqual(nights("2026-12-10"), ["2026-12-12"])
+        for invalid in ("2026-02-30", "9999-12-26"):
+            self.assertEqual(
+                self.client.get(
+                    "/rooms/occupancy", params={"start": invalid}
+                ).status_code,
+                422,
+            )
 
     def test_request_errors(self) -> None:
         for changes, expected in [

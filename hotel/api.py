@@ -3,22 +3,24 @@
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Annotated, Self
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import create_engine
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 
-from hotel.booking import BookingRefusal
+from hotel.booking import BookingRefusal, Guest
 from hotel.storage import (
     BookingRecord,
+    GuestRecord,
     cancel_booking,
     find_rooms,
+    occupied_nights,
     reserve_room,
 )
 
@@ -48,6 +50,11 @@ class RoomView(BaseModel):
     nightly_rate: int
 
 
+class OccupancyWeek(BaseModel):
+    dates: list[date]
+    rooms: dict[str, list[date]]
+
+
 class BookingView(BookingRequest):
     model_config = ConfigDict(from_attributes=True)
 
@@ -55,6 +62,29 @@ class BookingView(BookingRequest):
     nightly_rate: int
     total_price: int
     cancelled: bool
+
+
+class GuestRequest(BaseModel):
+    name: str
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, name: str) -> str:
+        Guest.validate_name(name)
+        if "\x00" in name:
+            raise ValueError("Недопустимый символ в имени")
+        return name.strip()
+
+
+class GuestView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+
+
+class GuestCard(GuestView):
+    bookings: list[BookingView]
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
@@ -76,11 +106,59 @@ def create_app(database_url: str | None = None) -> FastAPI:
     def home() -> FileResponse:
         return FileResponse(web / "index.html")
 
+    @app.get("/guests", summary="Найти гостей по имени")
+    def guests(name: str = "") -> list[GuestView]:
+        if "\x00" in name:
+            raise HTTPException(422, "Недопустимый символ в имени")
+        query = (
+            select(GuestRecord)
+            .where(GuestRecord.name.icontains(name.strip(), autoescape=True))
+            .order_by(GuestRecord.name, GuestRecord.id)
+        )
+        with sessions() as session:
+            return [GuestView.model_validate(g) for g in session.scalars(query)]
+
+    @app.post("/guests", status_code=201, summary="Создать карточку гостя")
+    def create_guest(request: GuestRequest) -> GuestView:
+        with sessions.begin() as session:
+            guest = GuestRecord(name=request.name)
+            session.add(guest)
+            session.flush()
+            return GuestView.model_validate(guest)
+
+    @app.get("/guests/{guest_id}", summary="Карточка гостя и его бронирования")
+    def guest_card(guest_id: int) -> GuestCard:
+        with sessions() as session:
+            guest = session.get(GuestRecord, guest_id)
+            if guest is None:
+                raise HTTPException(404, "Гость не найден")
+            query = (
+                select(BookingRecord)
+                .where(BookingRecord.guest_id == guest_id)
+                .order_by(BookingRecord.arrival.desc(), BookingRecord.id.desc())
+            )
+            return GuestCard(
+                id=guest.id,
+                name=guest.name,
+                bookings=[
+                    BookingView.model_validate(b) for b in session.scalars(query)
+                ],
+            )
+
     @app.get("/rooms/available", summary="Найти свободные номера")
     def available(stay: Annotated[Stay, Query()]) -> list[RoomView]:
         with sessions() as session:
             rooms = find_rooms(session, stay.arrival, stay.departure, stay.guests)
             return [RoomView.model_validate(room) for room in rooms]
+
+    @app.get("/rooms/occupancy", summary="Календарь занятости на семь ночей")
+    def occupancy(start: date) -> OccupancyWeek:
+        if start > date.max - timedelta(days=6):
+            raise HTTPException(422, "Невозможно показать семь ночей с этой даты")
+        dates = [start + timedelta(days=i) for i in range(7)]
+        with sessions() as session:
+            rooms = occupied_nights(session, start, dates[-1])
+            return OccupancyWeek(dates=dates, rooms=rooms)
 
     @app.post(
         "/bookings",

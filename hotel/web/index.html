@@ -12,7 +12,12 @@
 <body>
   <header><div class="wrap bar"><strong>Гостиница</strong><span>Рабочее место администратора</span></div></header>
   <main class="wrap">
-    <nav aria-label="Разделы"><button type="button" id="nav-search" aria-current="page">Поиск номера</button><button type="button" id="nav-lookup">Бронь по номеру</button></nav>
+    <nav aria-label="Разделы">
+      <button type="button" id="nav-search" aria-current="page">Поиск номера</button>
+      <button type="button" id="nav-lookup">Бронь по номеру</button>
+      <button type="button" id="nav-calendar">Календарь занятости</button>
+      <button type="button" id="nav-guests">Гости</button>
+    </nav>
     <p id="error" role="alert" hidden></p>
     <section id="search">
       <h1 tabindex="-1">Поиск свободного номера</h1>
@@ -24,12 +29,44 @@
       </form>
       <div id="results" aria-live="polite"></div>
     </section>
+    <section id="calendar" hidden>
+      <h1 tabindex="-1">Календарь занятости номеров</h1>
+      <form class="panel inline" id="calendar-form">
+        <label>Первая ночь<input type="date" id="calendar-start" min="0001-01-01" max="9999-12-25" required></label>
+        <button>Показать неделю</button>
+      </form>
+      <p id="calendar-message" role="status"></p>
+      <div class="calendar-scroll" id="calendar-grid"></div>
+    </section>
+    <section id="guests" hidden>
+      <h1 tabindex="-1" id="guest-heading">Гости</h1>
+      <form class="panel inline" id="guest-search">
+        <label>Имя или фамилия<input name="name" type="search"></label>
+        <button>Найти гостей</button>
+      </form>
+      <div id="guest-list" aria-live="polite"></div>
+      <form class="panel inline" id="guest-create">
+        <label>Полное имя нового гостя<input name="name" required></label>
+        <button>Создать карточку</button>
+      </form>
+      <button type="button" class="secondary" id="guest-back" hidden>Вернуться к оформлению</button>
+    </section>
+    <section id="guest-card" hidden>
+      <h1 tabindex="-1">Карточка гостя</h1>
+      <article class="panel detail">
+        <h2 id="guest-title"></h2>
+        <p id="guest-number"></p>
+        <button type="button" id="guest-book">Оформить бронь</button>
+        <h3>Бронирования гостя</h3>
+        <div id="guest-history"></div>
+      </article>
+    </section>
     <section id="confirm" hidden>
       <h1 tabindex="-1">Подтверждение брони</h1>
       <form class="columns" id="book-form">
         <div class="panel"><h2>Данные проживания</h2><dl id="stay-data"></dl>
-          <label>ID гостя<input type="number" name="guest_id" placeholder="Например, 1" min="1" max="2147483647" required aria-describedby="guest-help"></label>
-          <small id="guest-help">Введите ID гостя из базы гостиницы.</small>
+          <p id="selected-guest">Гость пока не выбран</p>
+          <button type="button" class="secondary" id="choose-guest">Выбрать гостя</button>
         </div>
         <aside class="panel summary"><h2>Стоимость проживания</h2><p id="calculation"></p>
           <strong id="price" class="price"></strong><button>Подтвердить бронь</button>

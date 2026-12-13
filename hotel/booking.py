@@ -31,7 +31,11 @@ class Guest:
     def __post_init__(self) -> None:
         if self.id <= 0:
             raise ValueError("ID гостя должен быть положительным")
-        if not self.name.strip():
+        self.validate_name(self.name)
+
+    @staticmethod
+    def validate_name(name: str) -> None:
+        if not name.strip():
             raise ValueError("Имя гостя не может быть пустым")
 
 

@@ -57,6 +57,18 @@ dialog { width: min(460px, calc(100% - 32px)); color: inherit; }
 dialog::backdrop { background: rgb(14 35 28 / .48); }
 .actions { flex-wrap: wrap; justify-content: flex-end; }
 [hidden] { display: none !important; }
+#guest-list { display: grid; gap: 8px; margin-block: 20px; }
+#guest-list .row { padding: 14px 20px; flex-wrap: wrap; }
+#guest-list strong, #guest-title, #selected-guest { overflow-wrap: anywhere; }
+#guest-back { margin-top: 16px; }
+.calendar-scroll { overflow-x: auto; }
+.calendar-scroll table { width: 100%; border-collapse: collapse; background: white; }
+.calendar-scroll caption { text-align: left; font-size: 20px; font-weight: 600; padding: 8px 0 14px; }
+.calendar-scroll th, .calendar-scroll td { border: 1px solid var(--border); text-align: center; padding: 12px; }
+.calendar-scroll thead { background: var(--forest); color: white; }
+.calendar-scroll tbody th { background: #f8faf6; }
+.calendar-scroll .free { color: var(--muted); }
+.calendar-scroll .busy { color: var(--forest); background: #dcebe1; font-weight: 700; }
 @media (max-width: 860px) {
   .filters, .room { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .columns { grid-template-columns: 1fr; }
@@ -65,7 +77,7 @@ dialog::backdrop { background: rgb(14 35 28 / .48); }
   .wrap { width: calc(100% - 32px); }
   .bar { min-height: 64px; }
   .bar span { max-width: 135px; text-align: right; line-height: 1.25; font-size: 13px; }
-  nav { gap: 18px; }
+  nav { flex-wrap: wrap; column-gap: 18px; row-gap: 0; }
   h1 { margin-top: 28px; }
   .filters, .inline { grid-template-columns: 1fr; gap: 12px; }
   .room { gap: 14px; }

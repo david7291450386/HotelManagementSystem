@@ -1,9 +1,9 @@
 """Хранение номеров, карточек гостей и бронирований в PostgreSQL."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from psycopg.errors import ExclusionViolation
-from sqlalchemy import CheckConstraint, ForeignKey, Identity, false, select, text
+from sqlalchemy import CheckConstraint, ForeignKey, Identity, and_, false, select, text
 from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -62,6 +62,31 @@ class BookingRecord(Base):
     @property
     def total_price(self) -> int:
         return stay_price(self.arrival, self.departure, self.nightly_rate)
+
+
+def occupied_nights(session: Session, first: date, last: date) -> dict[str, list[date]]:
+    """Возвращает каждый номер и занятые ночи в окне от first до last включительно."""
+    stays = (
+        select(RoomRecord.number, BookingRecord.arrival, BookingRecord.departure)
+        .outerjoin(
+            BookingRecord,
+            and_(
+                BookingRecord.room_number == RoomRecord.number,
+                BookingRecord.cancelled.is_(False),
+                BookingRecord.arrival <= last,
+                BookingRecord.departure > first,
+            ),
+        )
+        .order_by(RoomRecord.number, BookingRecord.arrival)
+    )
+    rooms: dict[str, list[date]] = {}
+    for number, arrival, departure in session.execute(stays):
+        nights = rooms.setdefault(number, [])
+        if arrival is not None:
+            start = max(first, arrival)
+            count = min((departure - start).days, (last - start).days + 1)
+            nights.extend(start + timedelta(days=offset) for offset in range(count))
+    return rooms
 
 
 def find_rooms(
