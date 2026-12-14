@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="hotel_architecture" name="Архитектура приложения">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="800" pageHeight="960" background="#FFFFFF" guides="1" connect="1" arrows="1" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Архитектура информационной системы «Гостиница»" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=28;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="8.0" width="784" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="150" y="64" width="500" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-symbol-case" parent="browser" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="470" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-symbol-top" parent="browser" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="464" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-symbol-bottom" parent="browser" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="464" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-caption" parent="browser" vertex="1" value="Веб-интерфейс администратора" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="424" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-sub" parent="browser" vertex="1" value="hotel/web  ·  HTML, CSS, JavaScript" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="484" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="server" parent="1" vertex="1" value="" style="group;recursiveResize=1;">
+          <mxGeometry x="18" y="198" width="764" height="564" as="geometry" />
+        </mxCell>
+        <mxCell id="server-frame" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="0" y="38" width="764" height="526" as="geometry" />
+        </mxCell>
+        <mxCell id="server-tab" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="0" y="0" width="282" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="server-caption" parent="server" vertex="1" value="Сервер приложения (Python)" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="2.0" y="2.0" width="278" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="22" y="60" width="720" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="api-symbol-case" parent="api" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="690" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="api-symbol-top" parent="api" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="684" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="api-symbol-bottom" parent="api" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="684" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="api-caption" parent="api" vertex="1" value="REST API и файлы интерфейса" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="644" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="api-sub" parent="api" vertex="1" value="hotel/api.py, hotel/errors.py  ·  FastAPI и Pydantic" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="704" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="api-body" parent="api" vertex="1" value="Проверка запросов, обработка ошибок и управление транзакциями" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="62.0" width="710" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="182" y="228" width="400" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-symbol-case" parent="storage" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="370" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-symbol-top" parent="storage" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="364" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-symbol-bottom" parent="storage" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="364" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-caption" parent="storage" vertex="1" value="Операции с данными" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="324" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-sub" parent="storage" vertex="1" value="hotel/storage.py" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="384" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-body" parent="storage" vertex="1" value="Поиск номеров, загрузка мест,&#10;календарь и работа с бронями" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="62.0" width="390" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="22" y="412" width="336" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-symbol-case" parent="domain" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="306" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-symbol-top" parent="domain" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="300" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-symbol-bottom" parent="domain" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="300" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-caption" parent="domain" vertex="1" value="Доменная модель" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-sub" parent="domain" vertex="1" value="hotel/booking.py" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-body" parent="domain" vertex="1" value="Проверка условий бронирования&#10;и расчёт стоимости проживания" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="62.0" width="326" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="orm" parent="server" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="406" y="412" width="336" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-symbol-case" parent="orm" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="306" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-symbol-top" parent="orm" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="300" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-symbol-bottom" parent="orm" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="300" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-caption" parent="orm" vertex="1" value="Доступ к базе данных" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-sub" parent="orm" vertex="1" value="SQLAlchemy и psycopg" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-body" parent="orm" vertex="1" value="Управление соединениями&#10;и выполнение SQL-запросов" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="62.0" width="326" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="migration" parent="1" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;recursiveResize=1;">
+          <mxGeometry x="72" y="847" width="272" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-symbol-case" parent="migration" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="242" y="10" width="18" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-symbol-top" parent="migration" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="236" y="14" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-symbol-bottom" parent="migration" vertex="1" value="" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;movable=0;resizable=0;rotatable=0;deletable=0;" connectable="0">
+          <mxGeometry x="236" y="25" width="11" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-caption" parent="migration" vertex="1" value="Миграции БД" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=22;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="38.0" y="8.0" width="196" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-sub" parent="migration" vertex="1" value="Alembic" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="8.0" y="38.0" width="256" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" vertex="1" value="" style="shape=cylinder3;whiteSpace=wrap;html=0;boundedLbl=1;backgroundOutline=1;size=15;strokeWidth=1.6;fillColor=#FFFFFF;strokeColor=#000000;">
+          <mxGeometry x="456" y="826" width="272" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres-title" parent="db" vertex="1" value="PostgreSQL" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=23;fontStyle=1;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="37.0" width="262" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres-tables" parent="db" vertex="1" value="rooms, guests, bookings" style="text;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=20;fontStyle=2;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="5.0" y="67.0" width="262" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="web-api" edge="1" parent="1" source="browser" target="api" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="HTTP / JSON">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="73" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-storage" edge="1" parent="server" source="api" target="storage" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="поиск и бронирование">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="108" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-domain" edge="1" parent="server" source="api" target="domain" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.1;exitY=1;exitPerimeter=0;entryX=0.2142857;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="проверка&#10;имени гостя">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-orm" edge="1" parent="server" source="api" target="orm" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.9;exitY=1;exitPerimeter=0;entryX=0.7857143;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="сеансы БД&#10;и запросы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-domain" edge="1" parent="server" source="storage" target="domain" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.2;exitY=1;exitPerimeter=0;entryX=0.7142857;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-orm" edge="1" parent="server" source="storage" target="orm" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.8;exitY=1;exitPerimeter=0;entryX=0.2857143;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="orm-db" edge="1" parent="1" source="orm" target="db" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="SQL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="migrate-db" edge="1" parent="1" source="migration" target="db" style="rounded=0;edgeStyle=none;strokeColor=#000000;strokeWidth=1.6;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=Times New Roman;fontSize=19;fontStyle=0;fontColor=#000000;html=0;align=center;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;" value="изменение&#10;схемы">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-32" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -3,7 +3,20 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from threading import Barrier
 
-from hotel.booking import Booking, BookingDesk, Room, periods_overlap
+from hotel.booking import (
+    Booking,
+    BookingDesk,
+    BookingRefusal,
+    BookingTerms,
+    Guest,
+    Room,
+    periods_overlap,
+    prepare_booking,
+)
+
+DAVID = Guest(1, "Давид")
+ANNA = Guest(2, "Анна")
+OLGA = Guest(3, "Ольга")
 
 ARRIVAL = date(2026, 12, 10)
 MIDDLE = date(2026, 12, 11)
@@ -25,6 +38,40 @@ class BookingPeriodTests(unittest.TestCase):
                 self.assertFalse(periods_overlap(ARRIVAL, NEXT_DAY, start, end))
 
 
+class GuestTests(unittest.TestCase):
+    def test_guest_requires_positive_id(self) -> None:
+        for guest_id in (0, -1):
+            with self.subTest(guest_id=guest_id), self.assertRaises(ValueError):
+                Guest(guest_id, "Анна")
+
+    def test_guest_rejects_blank_name(self) -> None:
+        for name in ("", " ", "\t"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                Guest(1, name)
+
+
+class BookingTermsTests(unittest.TestCase):
+    def test_existing_stay_blocks_shared_night_but_allows_next_arrival(self) -> None:
+        room = Room("204", 2, 3000)
+        occupied = [(ARRIVAL, DEPARTURE)]
+        conflict = prepare_booking(room, ANNA, 2, MIDDLE, NEXT_DAY, occupied)
+        self.assertEqual(conflict, BookingRefusal.OCCUPIED)
+        terms = prepare_booking(room, ANNA, 2, DEPARTURE, NEXT_DAY, occupied)
+        self.assertIsInstance(terms, BookingTerms)
+        self.assertEqual(terms.total_price, 3000)
+
+    def test_invalid_requests_return_specific_refusals(self) -> None:
+        room = Room("204", 2, 3000)
+        for guest, count, end, expected in [
+            (ANNA, 1, ARRIVAL, BookingRefusal.INVALID_DATES),
+            (ANNA, 0, DEPARTURE, BookingRefusal.INVALID_GUESTS),
+            (ANNA, 3, DEPARTURE, BookingRefusal.OVER_CAPACITY),
+        ]:
+            with self.subTest(expected=expected):
+                result = prepare_booking(room, guest, count, ARRIVAL, end, [])
+                self.assertEqual(result, expected)
+
+
 class BookingDeskTests(unittest.TestCase):
     def setUp(self) -> None:
         self.double = Room("204", 2, 3000)
@@ -36,19 +83,27 @@ class BookingDeskTests(unittest.TestCase):
         self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 3), [])
 
     def test_confirm_records_guest_and_price_for_two_nights(self) -> None:
-        booking = self.desk.confirm("204", "Давид", 2, ARRIVAL, DEPARTURE)
+        booking = self.desk.confirm("204", DAVID, 2, ARRIVAL, DEPARTURE)
         self.assertIsNotNone(booking)
         assert booking is not None
-        self.assertEqual(booking.guest, "Давид")
+        self.assertEqual(booking.guest, DAVID)
         self.assertEqual(booking.total_price, 6000)
         self.assertFalse(booking.cancelled)
 
+    def test_bookings_keep_distinct_guests_with_the_same_name(self) -> None:
+        other_guest = Guest(4, ANNA.name)
+        first = self.desk.confirm("204", ANNA, 1, ARRIVAL, DEPARTURE)
+        second = self.desk.confirm("204", other_guest, 1, DEPARTURE, NEXT_DAY)
+        assert first is not None and second is not None
+        self.assertEqual((first.guest.id, second.guest.id), (ANNA.id, other_guest.id))
+        self.assertEqual(first.guest.name, second.guest.name)
+
     def test_conflict_blocks_only_the_booked_room_and_nights(self) -> None:
-        self.desk.confirm("204", "Давид", 2, ARRIVAL, DEPARTURE)
+        self.desk.confirm("204", DAVID, 2, ARRIVAL, DEPARTURE)
         self.assertEqual(self.desk.find_rooms(MIDDLE, NEXT_DAY, 1), [self.single])
-        self.assertIsNone(self.desk.confirm("204", "Анна", 1, MIDDLE, NEXT_DAY))
-        self.assertIsNotNone(self.desk.confirm("205", "Анна", 1, MIDDLE, NEXT_DAY))
-        self.assertIsNotNone(self.desk.confirm("204", "Ольга", 1, DEPARTURE, NEXT_DAY))
+        self.assertIsNone(self.desk.confirm("204", ANNA, 1, MIDDLE, NEXT_DAY))
+        self.assertIsNotNone(self.desk.confirm("205", ANNA, 1, MIDDLE, NEXT_DAY))
+        self.assertIsNotNone(self.desk.confirm("204", OLGA, 1, DEPARTURE, NEXT_DAY))
 
     def test_invalid_requests_leave_room_available(self) -> None:
         for start, end, guests in [
@@ -60,19 +115,18 @@ class BookingDeskTests(unittest.TestCase):
         ]:
             with self.subTest(start=start, end=end, guests=guests):
                 self.assertEqual(self.desk.find_rooms(start, end, guests), [])
-                self.assertIsNone(self.desk.confirm("204", "Анна", guests, start, end))
-        self.assertIsNone(self.desk.confirm("999", "Анна", 1, ARRIVAL, DEPARTURE))
-        self.assertIsNone(self.desk.confirm("204", " ", 1, ARRIVAL, DEPARTURE))
+                self.assertIsNone(self.desk.confirm("204", ANNA, guests, start, end))
+        self.assertIsNone(self.desk.confirm("999", ANNA, 1, ARRIVAL, DEPARTURE))
         self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 2), [self.double])
 
     def test_cancel_releases_dates_and_preserves_new_booking(self) -> None:
-        first = self.desk.confirm("204", "Давид", 2, ARRIVAL, DEPARTURE)
+        first = self.desk.confirm("204", DAVID, 2, ARRIVAL, DEPARTURE)
         assert first is not None
         cancelled = self.desk.cancel(first.id)
         assert cancelled is not None
         self.assertTrue(cancelled.cancelled)
         self.assertEqual(self.desk.find_rooms(ARRIVAL, DEPARTURE, 2), [self.double])
-        second = self.desk.confirm("204", "Анна", 2, ARRIVAL, DEPARTURE)
+        second = self.desk.confirm("204", ANNA, 2, ARRIVAL, DEPARTURE)
         assert second is not None
         self.assertNotEqual(first.id, second.id)
         self.assertEqual(self.desk.cancel(first.id), cancelled)
@@ -84,13 +138,13 @@ class BookingDeskTests(unittest.TestCase):
     ) -> tuple[Booking | None, Booking | None]:
         start = Barrier(2, timeout=5)
 
-        def confirm(room: str, guest: str) -> Booking | None:
+        def confirm(room: str, guest: Guest) -> Booking | None:
             start.wait()
             return self.desk.confirm(room, guest, 1, ARRIVAL, DEPARTURE)
 
         with ThreadPoolExecutor(max_workers=2) as workers:
-            first = workers.submit(confirm, first_room, "Анна")
-            second = workers.submit(confirm, second_room, "Ольга")
+            first = workers.submit(confirm, first_room, ANNA)
+            second = workers.submit(confirm, second_room, OLGA)
             return first.result(), second.result()
 
     def test_two_confirmations_for_one_room_allow_only_one_booking(self) -> None:

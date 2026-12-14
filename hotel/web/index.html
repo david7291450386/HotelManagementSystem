@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15382f">
+  <title>Гостиница — бронирование</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><strong>Гостиница</strong><span>Рабочее место администратора</span></div></header>
+  <main class="wrap">
+    <nav aria-label="Разделы">
+      <button type="button" id="nav-search" aria-current="page">Поиск номера</button>
+      <button type="button" id="nav-lookup">Бронь по номеру</button>
+      <button type="button" id="nav-calendar">Календарь занятости</button>
+      <button type="button" id="nav-guests">Гости</button>
+      <button type="button" id="nav-rooms">Номерной фонд</button>
+    </nav>
+    <p id="error" role="alert" hidden></p>
+    <p id="notice" role="status" hidden></p>
+    <section id="search">
+      <h1 tabindex="-1">Поиск свободного номера</h1>
+      <form class="panel filters" id="search-form">
+        <label>Заезд<input type="date" name="arrival" required></label>
+        <label>Выезд<input type="date" name="departure" required></label>
+        <label>Гостей<input type="number" name="guests" value="2" min="1" max="2147483647" required></label>
+        <button>Найти номера</button>
+      </form>
+      <div id="results" aria-live="polite"></div>
+    </section>
+    <section id="rooms" hidden>
+      <h1 tabindex="-1">Номерной фонд</h1>
+      <form class="panel" id="room-form">
+        <h2 id="room-heading">Новый номер</h2>
+        <div class="filters">
+          <label>Номер комнаты<input name="number" maxlength="128" placeholder="Например, 204" required></label>
+          <label>Вместимость<input type="number" name="capacity" min="1" max="2147483647" required></label>
+          <label>Цена за ночь, ₽<input type="number" name="nightly_rate" min="0" max="2147483647" required></label>
+          <button id="room-save">Добавить номер</button>
+        </div>
+        <button type="button" class="secondary" id="room-reset" hidden>Отменить изменения</button>
+      </form>
+      <div class="row inventory-heading"><h2>Все номера</h2><span id="room-count" class="muted"></span></div>
+      <div id="room-list" aria-live="polite"></div>
+    </section>
+    <section id="calendar" hidden>
+      <h1 tabindex="-1">Календарь занятости номеров</h1>
+      <form class="panel inline" id="calendar-form">
+        <label>Первая ночь<input type="date" id="calendar-start" min="0001-01-01" max="9999-12-25" required></label>
+        <button>Показать неделю</button>
+      </form>
+      <p id="calendar-message" role="status"></p>
+      <article class="panel load" id="load" hidden>
+        <div>
+          <h2>Загрузка мест</h2>
+          <p id="load-night"></p>
+          <dl id="load-summary" aria-live="polite"></dl>
+        </div>
+        <div>
+          <div id="load-chart" role="group" aria-label="Загрузка по ночам"></div>
+          <small>Выберите ночь на диаграмме. Учитываются гости по подтверждённым броням.</small>
+        </div>
+      </article>
+      <div class="calendar-scroll" id="calendar-grid"></div>
+    </section>
+    <section id="guests" hidden>
+      <h1 tabindex="-1" id="guest-heading">Гости</h1>
+      <form class="panel inline" id="guest-search">
+        <label>Имя или фамилия<input name="name" type="search"></label>
+        <button>Найти гостей</button>
+      </form>
+      <div id="guest-list" aria-live="polite"></div>
+      <form class="panel inline" id="guest-create">
+        <label>Полное имя нового гостя<input name="name" required></label>
+        <button>Создать карточку</button>
+      </form>
+      <button type="button" class="secondary" id="guest-back" hidden>Вернуться к оформлению</button>
+    </section>
+    <section id="guest-card" hidden>
+      <h1 tabindex="-1">Карточка гостя</h1>
+      <article class="panel detail">
+        <h2 id="guest-title"></h2>
+        <p id="guest-number"></p>
+        <div class="guest-actions" id="guest-actions">
+          <button type="button" id="guest-book">Оформить бронь</button>
+          <button type="button" class="secondary" id="guest-edit">Изменить имя</button>
+          <button type="button" class="danger" id="guest-delete">Удалить карточку</button>
+        </div>
+        <form id="guest-update" hidden>
+          <label>Полное имя гостя<input name="name" required></label>
+          <div class="guest-actions">
+            <button>Сохранить имя</button>
+            <button type="button" class="secondary" id="guest-reset">Отменить изменения</button>
+          </div>
+        </form>
+        <h3>Бронирования гостя</h3>
+        <div id="guest-history"></div>
+      </article>
+    </section>
+    <section id="confirm" hidden>
+      <h1 tabindex="-1">Подтверждение брони</h1>
+      <form class="columns" id="book-form">
+        <div class="panel"><h2>Данные проживания</h2><dl id="stay-data"></dl>
+          <p id="selected-guest">Гость пока не выбран</p>
+          <button type="button" class="secondary" id="choose-guest">Выбрать гостя</button>
+        </div>
+        <aside class="panel summary"><h2>Стоимость проживания</h2><p id="calculation"></p>
+          <strong id="price" class="price"></strong><button>Подтвердить бронь</button>
+          <button type="button" class="secondary" id="back">Вернуться к номерам</button>
+        </aside>
+      </form>
+    </section>
+    <section id="lookup" hidden>
+      <h1 tabindex="-1">Бронь по номеру</h1>
+      <form id="lookup-form" class="panel inline">
+        <label>Номер брони<input type="number" name="booking_id" min="1" max="2147483647" placeholder="Введите номер брони" required></label>
+        <button>Найти бронь</button>
+      </form>
+    </section>
+    <section id="details" hidden>
+      <h1 tabindex="-1" id="detail-title">Карточка брони</h1>
+      <article class="panel detail"><div class="row"><h2 id="booking-number"></h2><span id="status"></span></div>
+        <dl id="booking-data"></dl>
+        <button class="secondary" id="cancel-open">Отменить бронь</button>
+      </article>
+    </section>
+    <dialog aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Отменить бронь?</h2>
+      <p id="cancel-question"></p>
+      <div class="actions"><button id="keep" class="secondary" autofocus>Сохранить бронь</button><button id="cancel-confirm">Да, отменить</button></div>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <h2 id="delete-title">Удалить запись?</h2>
+      <p id="delete-question"></p>
+      <p>Удалить можно только запись без бронирований. Действие необратимо.</p>
+      <div class="actions">
+        <button id="delete-back" class="secondary" autofocus>Вернуться</button>
+        <button id="delete-confirm" class="danger">Да, удалить</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
