@@ -178,6 +178,7 @@ class BookingApiTests(unittest.TestCase):
         duplicate = self.client.post("/rooms", json=body)
         self.assertEqual(duplicate.status_code, 409)
         self.assertEqual(duplicate.json()["code"], "conflict")
+        self.assertEqual(duplicate.json()["detail"], "Такой номер уже существует")
         changed = self.client.put(path, json={"capacity": 1, "nightly_rate": 0})
         self.assertEqual(changed.status_code, 200)
         self.assertEqual(changed.json(), self.client.get(path).json())
@@ -237,6 +238,10 @@ class BookingApiTests(unittest.TestCase):
             response = self.client.delete(path)
             self.assertEqual(response.status_code, 409)
             self.assertEqual(response.json()["code"], "conflict")
+            self.assertEqual(
+                response.json()["detail"],
+                "Нельзя удалить запись с историей бронирований",
+            )
         card = self.client.get(guest).json()
         self.assertEqual(card["name"], "Анна Иванова")
         self.assertEqual(card["bookings"], [{**created, "cancelled": True}])
