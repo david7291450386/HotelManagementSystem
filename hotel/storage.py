@@ -1,9 +1,10 @@
 """Хранение номеров, карточек гостей и бронирований в PostgreSQL."""
 
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, timedelta
 
 from psycopg.errors import ExclusionViolation
-from sqlalchemy import CheckConstraint, ForeignKey, Identity, false, select, text
+from sqlalchemy import CheckConstraint, ForeignKey, Identity, and_, false, select, text
 from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -64,6 +65,65 @@ class BookingRecord(Base):
         return stay_price(self.arrival, self.departure, self.nightly_rate)
 
 
+@dataclass
+class Occupancy:
+    rooms: dict[str, list[date]]
+    total_beds: int
+    booked_beds: dict[date, int]
+
+    def percent(self, night: date) -> float:
+        if not self.total_beds:
+            return 0.0
+        return round(self.booked_beds[night] * 100 / self.total_beds, 1)
+
+
+def occupancy_for(session: Session, first: date, last: date) -> Occupancy:
+    """Календарь и загрузка из одного снимка данных за ночи от first до last."""
+    stays = (
+        select(
+            RoomRecord.number,
+            RoomRecord.capacity,
+            BookingRecord.arrival,
+            BookingRecord.departure,
+            BookingRecord.guests,
+        )
+        .outerjoin(
+            BookingRecord,
+            and_(
+                BookingRecord.room_number == RoomRecord.number,
+                BookingRecord.cancelled.is_(False),
+                BookingRecord.arrival <= last,
+                BookingRecord.departure > first,
+            ),
+        )
+        .order_by(RoomRecord.number, BookingRecord.arrival)
+    )
+    counts = {first + timedelta(days=i): 0 for i in range((last - first).days + 1)}
+    result = Occupancy({}, 0, counts)
+    for number, capacity, arrival, departure, guests in session.execute(stays):
+        if number not in result.rooms:
+            result.rooms[number] = []
+            result.total_beds += capacity
+        if arrival is not None:
+            start = max(first, arrival)
+            count = min((departure - start).days, (last - start).days + 1)
+            for offset in range(count):
+                night = start + timedelta(days=offset)
+                result.rooms[number].append(night)
+                result.booked_beds[night] += guests
+    return result
+
+
+def capacity_fits_bookings(session: Session, number: str, capacity: int) -> bool:
+    """Вызывается после блокировки номера, общей с reserve_room."""
+    oversized = select(BookingRecord.id).where(
+        BookingRecord.room_number == number,
+        BookingRecord.cancelled.is_(False),
+        BookingRecord.guests > capacity,
+    )
+    return not session.scalar(oversized.exists().select())
+
+
 def find_rooms(
     session: Session, arrival: date, departure: date, guests: int
 ) -> list[RoomRecord]:
@@ -96,7 +156,10 @@ def reserve_room(
     )
     if room is None:
         return BookingRefusal.ROOM_NOT_FOUND
-    guest = session.get(GuestRecord, guest_id)
+    # Гостя нельзя удалить между проверкой и записью брони.
+    guest = session.get(
+        GuestRecord, guest_id, with_for_update={"read": True, "key_share": True}
+    )
     if guest is None:
         return BookingRefusal.GUEST_NOT_FOUND
     try:

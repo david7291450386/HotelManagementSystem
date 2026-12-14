@@ -23,6 +23,7 @@
     "psycopg",
     "asynccontextmanager",
     "sessionmaker",
+    "outerjoin",
     "uvicorn"
   ]
 }
